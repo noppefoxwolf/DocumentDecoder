@@ -78,8 +78,19 @@ struct DocumentDecoderTests {
         #expect(node.decodeHTMLEntities("&NotGreaterSlantEqual;") == "⩾̸")
         #expect(node.decodeHTMLEntities("&vfr;") == "𝔳")
         #expect(entiries.count == 2125)
+        #expect(node.decodeHTMLEntities("&equals;") == "=")
         #expect(entiries.keys.allSatisfy { !$0.isEmpty })
         #expect(entiries.values.allSatisfy { !$0.isEmpty })
+    }
+
+    @Test
+    func testParseHTMLEntitiesEdgeCases() {
+        let parsed = parseHTMLEntities("a=1\r\n\n=missingKey\nmissingVal=\nnoSeparator\nequals==\nd=4")
+        #expect(parsed == [
+            "a": "1",
+            "equals": "=",
+            "d": "4",
+        ])
     }
 
 
