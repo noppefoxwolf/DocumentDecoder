@@ -1,5 +1,5 @@
 // Parsed from a single raw StaticString via UTF-8 byte scanning to avoid slow type-checking of a 2,125-entry dictionary literal.
-let entiries: [String: String] = {
+let entities: [String: String] = {
     let raw: StaticString = #"""
 gne=⪈
 zeetrf=ℨ

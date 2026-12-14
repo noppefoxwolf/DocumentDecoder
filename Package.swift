@@ -3,6 +3,13 @@
 
 import PackageDescription
 
+let sharedSwiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    .enableUpcomingFeature("MemberImportVisibility"),
+    .enableUpcomingFeature("InferIsolatedConformances"),
+    .enableUpcomingFeature("InternalImportsByDefault"),
+]
+
 let package = Package(
     name: "DocumentDecoder",
     platforms: [.iOS(.v18), .macOS(.v15)],
@@ -17,12 +24,14 @@ let package = Package(
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "DocumentDecoder",
+            swiftSettings: sharedSwiftSettings
         ),
         .target(
             name: "DocumentDecoderFoundation",
             dependencies: [
                 "DocumentDecoder",
-            ]
+            ],
+            swiftSettings: sharedSwiftSettings
         ),
         .testTarget(
             name: "DocumentDecoderTests",
