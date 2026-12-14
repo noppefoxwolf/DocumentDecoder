@@ -33,4 +33,27 @@ struct EllipsisAttributeTests {
         }
         #expect(found, "Expected ellipsis attribute to be present")
     }
+
+    @Test
+    func preservesChildAttributesWhenTrimmingTrailingWhitespace() throws {
+        let html = "<div class=\"ellipsis\"><strong>Bold</strong>   </div>"
+        let decoder = DocumentDecoder()
+        let attributed: AttributedString = try decoder.decode(from: html)
+
+        #expect(String(attributed.characters) == "Bold…")
+        let boldRun = attributed.runs.first { String(attributed[$0.range].characters) == "Bold" }
+        #expect(boldRun?.inlinePresentationIntent?.contains(.stronglyEmphasized) == true)
+    }
+
+    @Test
+    func preservesNestedInlinePresentationIntentsAndTrimsWhitespaceOnly() throws {
+        let decoder = DocumentDecoder()
+        let nested: AttributedString = try decoder.decode(from: "<strong><em>Both</em></strong>")
+        let intent = nested.runs.first?.inlinePresentationIntent
+        #expect(intent?.contains(.stronglyEmphasized) == true)
+        #expect(intent?.contains(.emphasized) == true)
+
+        let whitespaceOnly: AttributedString = try decoder.decode(from: "   \n  ")
+        #expect(whitespaceOnly.characters.isEmpty)
+    }
 }
