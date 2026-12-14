@@ -310,4 +310,32 @@ struct DocumentDecoderTests {
         #expect(emptyNode.type == .document)
         #expect(emptyNode.children.isEmpty == true)
     }
+
+    @Test func testCommentsAndMismatchedTagsAndQuotedAttributes() throws {
+        let decoder = DocumentDecoder()
+
+        // Comments containing '>' or '<'
+        let commentNode: HTMLNode = try decoder.decode(from: "<!-- a > b --><p>ok</p><!-- 1 < 2 --><p>ok2</p>")
+        #expect(commentNode.querySelectorAll("p").map(\.innerHTML) == ["ok", "ok2"])
+
+        // Mismatched closing tag should unwind stack to matching ancestor
+        let mismatchedNode: HTMLNode = try decoder.decode(from: "<div><p>first</div><p>second</p>")
+        #expect(mismatchedNode.children.count == 2)
+        #expect(mismatchedNode.children[0].name == "div")
+        #expect(mismatchedNode.children[1].name == "p")
+        #expect(mismatchedNode.children[1].innerHTML == "second")
+
+        // Self-closing tag with attributes directly before "/>"
+        let selfClosingNode: HTMLNode = try decoder.decode(from: "<div class=\"a\"/><span>next</span>")
+        let divNode = try #require(selfClosingNode.querySelector("div"))
+        #expect(divNode.getAttribute("class") == "a")
+        #expect(divNode.attributes.count == 1)
+        #expect(selfClosingNode.children.count == 2)
+
+        // Quoted attribute containing '>' and closing tag with trailing whitespace
+        let quotedNode: HTMLNode = try decoder.decode(from: "<div title=\"a > b\">hi</div >")
+        let quotedDiv = try #require(quotedNode.querySelector("div"))
+        #expect(quotedDiv.getAttribute("title") == "a > b")
+        #expect(quotedDiv.innerHTML == "hi")
+    }
 }
