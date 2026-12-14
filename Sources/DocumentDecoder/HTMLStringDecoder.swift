@@ -1,64 +1,114 @@
-import Foundation
-import RegexBuilder
+enum HTMLStringDecoder {
+    static func decode(_ string: String) -> String {
+        let utf8 = string.utf8
+        guard utf8.contains(0x26) else { return string } // '&'
 
-struct HTMLStringDecoder {
-    let pattern = Regex {
-        "&"
-        Capture {
-            ChoiceOf {
-                Regex {
-                    "#"
-                    Optionally {
-                        "x"
+        var result = ""
+        result.reserveCapacity(utf8.count)
+
+        let endIndex = utf8.endIndex
+        var lastIndex = utf8.startIndex
+        var index = lastIndex
+
+        while index < endIndex {
+            guard utf8[index] == 0x26 else { // '&'
+                utf8.formIndex(after: &index)
+                continue
+            }
+
+            let ampIndex = index
+            var cursor = utf8.index(after: ampIndex)
+
+            if cursor < endIndex && utf8[cursor] == 0x23 { // '#'
+                utf8.formIndex(after: &cursor)
+                var isHex = false
+                if cursor < endIndex && (utf8[cursor] == 0x78 || utf8[cursor] == 0x58) { // 'x' / 'X'
+                    isHex = true
+                    utf8.formIndex(after: &cursor)
+                }
+
+                let digitsStart = cursor
+                var codePoint: UInt32 = 0
+                var overflow = false
+
+                if isHex {
+                    while cursor < endIndex, let digit = hexValue(utf8[cursor]) {
+                        if codePoint > 0x10FFFF {
+                            overflow = true
+                        } else {
+                            codePoint = (codePoint &<< 4) | digit
+                        }
+                        utf8.formIndex(after: &cursor)
                     }
-                    OneOrMore {
-                        .hexDigit
+                } else {
+                    while cursor < endIndex, let digit = decimalValue(utf8[cursor]) {
+                        if codePoint > 0x10FFFF {
+                            overflow = true
+                        } else {
+                            codePoint = codePoint &* 10 &+ digit
+                        }
+                        utf8.formIndex(after: &cursor)
                     }
                 }
-                OneOrMore(.word)
-            }
-        }
-        ";"
-    }
-    
-    func decode(_ string: String) -> String {
-        var result = ""
-        var lastIndex = string.startIndex
 
-        for match in string.matches(of: pattern) {
-            // `range.lowerBound` までの通常テキストを追加
-            result += string[lastIndex..<match.range.lowerBound]
-
-            let entity = String(match.1)
-
-            if let decoded = decodeEntity(entity) {
-                result += decoded
+                if cursor > digitsStart, cursor < endIndex, utf8[cursor] == 0x3B { // ';'
+                    let afterSemi = utf8.index(after: cursor)
+                    if !overflow, let scalar = UnicodeScalar(codePoint) {
+                        result += string[lastIndex..<ampIndex]
+                        result.unicodeScalars.append(scalar)
+                        lastIndex = afterSemi
+                    }
+                    index = afterSemi
+                    continue
+                }
             } else {
-                // 不明なエンティティはそのまま追加
-                result += String(string[match.range])
+                let nameStart = cursor
+                while cursor < endIndex && isASCIIAlphanumeric(utf8[cursor]) {
+                    utf8.formIndex(after: &cursor)
+                }
+
+                if cursor > nameStart, cursor < endIndex, utf8[cursor] == 0x3B { // ';'
+                    let afterSemi = utf8.index(after: cursor)
+                    let entity = String(string[nameStart..<cursor])
+                    if let decoded = entiries[entity] {
+                        result += string[lastIndex..<ampIndex]
+                        result += decoded
+                        lastIndex = afterSemi
+                    }
+                    index = afterSemi
+                    continue
+                }
             }
 
-            lastIndex = match.range.upperBound
+            index = utf8.index(after: ampIndex)
         }
 
-        // 残りの文字列を追加
-        result += string[lastIndex...]
+        if lastIndex == utf8.startIndex {
+            return string
+        }
+
+        result += string[lastIndex..<endIndex]
         return result
     }
-    
-    private func decodeEntity(_ entity: String) -> String? {
-        if entity.hasPrefix("#x") || entity.hasPrefix("#X") {
-            return decodeNumeric(entity.dropFirst(2), radix: 16)
-        } else if entity.hasPrefix("#") {
-            return decodeNumeric(entity.dropFirst(1), radix: 10)
-        } else {
-            return entiries[entity]
-        }
+
+    @inline(__always)
+    private static func isASCIIAlphanumeric(_ byte: UInt8) -> Bool {
+        (byte >= 0x30 && byte <= 0x39) // '0'...'9'
+            || (byte >= 0x41 && byte <= 0x5A) // 'A'...'Z'
+            || (byte >= 0x61 && byte <= 0x7A) // 'a'...'z'
     }
 
-    private func decodeNumeric(_ digits: Substring, radix: Int) -> String? {
-        guard let codePoint = UInt32(digits, radix: radix) else { return nil }
-        guard let scalar = UnicodeScalar(codePoint) else { return nil }
-        return String(scalar)
+    @inline(__always)
+    private static func decimalValue(_ byte: UInt8) -> UInt32? {
+        guard byte >= 0x30 && byte <= 0x39 else { return nil }
+        return UInt32(byte - 0x30)
+    }
+
+    @inline(__always)
+    private static func hexValue(_ byte: UInt8) -> UInt32? {
+        if byte >= 0x30 && byte <= 0x39 { return UInt32(byte - 0x30) }
+        if byte >= 0x41 && byte <= 0x46 { return UInt32(byte - 0x41 + 10) }
+        if byte >= 0x61 && byte <= 0x66 { return UInt32(byte - 0x61 + 10) }
+        return nil
     }
 }
