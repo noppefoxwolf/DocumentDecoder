@@ -2126,7 +2126,14 @@ iopf	𝕚
 Hstrok	Ħ
 psi	ψ
 """#
-    var dict = Dictionary<String, String>(minimumCapacity: 2125)
+    var dict = parseHTMLEntities(raw, minimumCapacity: 2125)
+    // Added separately because "\n" (0x0A) collides with the line delimiter in `raw`.
+    dict["NewLine"] = "\n"
+    return dict
+}()
+
+func parseHTMLEntities(_ raw: StaticString, minimumCapacity: Int = 0) -> [String: String] {
+    var dict = [String: String](minimumCapacity: minimumCapacity)
     raw.withUTF8Buffer { buffer in
         var lineStart = 0
         let count = buffer.count
@@ -2139,14 +2146,14 @@ psi	ψ
                 if byte == 0x09 && tabIndex == -1 { tabIndex = index }
                 index += 1
             }
-            if tabIndex != -1 {
+            let lineEnd = (index > lineStart && buffer[index - 1] == 0x0D) ? index - 1 : index
+            if tabIndex > lineStart && tabIndex + 1 < lineEnd {
                 let key = String(decoding: buffer[lineStart..<tabIndex], as: UTF8.self)
-                let value = String(decoding: buffer[(tabIndex + 1)..<index], as: UTF8.self)
+                let value = String(decoding: buffer[(tabIndex + 1)..<lineEnd], as: UTF8.self)
                 dict[key] = value
             }
             lineStart = index + 1
         }
     }
-    dict["NewLine"] = "\n"
     return dict
-}()
+}
