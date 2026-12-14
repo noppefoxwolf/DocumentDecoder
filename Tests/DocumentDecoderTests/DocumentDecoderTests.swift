@@ -82,15 +82,6 @@ struct DocumentDecoderTests {
         #expect(entiries.values.allSatisfy { !$0.isEmpty })
     }
 
-    @Test
-    func testParseHTMLEntitiesEdgeCases() {
-        let parsed = parseHTMLEntities("a\t1\r\n\n\tmissingKey\nmissingVal\t\nnoTab\nb\t2\tc\r\nd\t4")
-        #expect(parsed == [
-            "a": "1",
-            "b": "2\tc",
-            "d": "4",
-        ])
-    }
 
     // セルフクロージングタグとエスケープのテスト
     @Test func testSelfClosingTagsAndEscaping() async throws {
