@@ -68,7 +68,11 @@ struct DocumentDecoderTests {
         #expect(node.decodeHTMLEntities("&lt;") == "<")
         #expect(node.decodeHTMLEntities("&gt;") == ">")
         #expect(node.decodeHTMLEntities("&#39;") == "'")
+        #expect(node.decodeHTMLEntities("&quot;") == "\"")
+        #expect(node.decodeHTMLEntities("&QUOT;") == "\"")
+        #expect(node.decodeHTMLEntities("&bsol;") == "\\")
         #expect(node.decodeHTMLEntities("&NewLine;") == "\n")
+        #expect(entiries.count == 2125)
     }
 
     // セルフクロージングタグとエスケープのテスト
