@@ -1,13 +1,11 @@
-import Foundation
-
 public struct DocumentDecoder: Sendable {
     public init() {}
 
-    public func decode(from string: String) throws -> HTMLNode {
+    public func decode(from string: String) throws(DocumentDecoderError) -> sending HTMLNode {
         try parse(htmlString: string)
     }
 
-    private func parse(htmlString: String) throws -> HTMLNode {
+    private func parse(htmlString: String) throws(DocumentDecoderError) -> sending HTMLNode {
         let rootNode = HTMLNode(type: .document)
         var currentNode = rootNode
         var parentNodes: [HTMLNode] = [rootNode]
@@ -17,11 +15,11 @@ public struct DocumentDecoder: Sendable {
         var pos = utf8.startIndex
 
         while pos < endIndex {
-            if utf8[pos] == 0x3C { // '<'
+            if utf8[pos] == UInt8(ascii: "<") {
                 let nextPos = utf8.index(after: pos)
 
                 // 特別なタグ: コメント、DOCTYPE、またはその他の宣言
-                if nextPos < endIndex && (utf8[nextPos] == 0x21 || utf8[nextPos] == 0x3F) { // '!' or '?'
+                if nextPos < endIndex && (utf8[nextPos] == UInt8(ascii: "!") || utf8[nextPos] == UInt8(ascii: "?")) {
                     if let commentEnd = findHTMLCommentEnd(in: utf8, from: pos) {
                         pos = commentEnd
                         continue
@@ -34,9 +32,9 @@ public struct DocumentDecoder: Sendable {
 
                     while endPos < endIndex {
                         let byte = utf8[endPos]
-                        if byte == 0x3C { // '<'
+                        if byte == UInt8(ascii: "<") {
                             nestedLevel += 1
-                        } else if byte == 0x3E { // '>'
+                        } else if byte == UInt8(ascii: ">") {
                             if nestedLevel == 0 {
                                 foundEnd = true
                                 break
@@ -57,16 +55,16 @@ public struct DocumentDecoder: Sendable {
                 }
 
                 // 閉じタグ
-                if nextPos < endIndex && utf8[nextPos] == 0x2F { // '/'
+                if nextPos < endIndex && utf8[nextPos] == UInt8(ascii: "/") {
                     let tagNameStart = utf8.index(after: nextPos)
                     var endPos = tagNameStart
-                    while endPos < endIndex && utf8[endPos] != 0x3E { // '>'
+                    while endPos < endIndex && utf8[endPos] != UInt8(ascii: ">") {
                         utf8.formIndex(after: &endPos)
                     }
 
                     if endPos < endIndex {
                         let rawTagName = htmlString[tagNameStart..<endPos]
-                        let trimmedTagName = rawTagName.trimmingCharacters(in: .whitespacesAndNewlines)
+                        let trimmedTagName = trimWhitespace(rawTagName)
                         let lowerTagName = trimmedTagName.lowercased()
 
                         // スタックの末尾から一致する開きタグを探索し、見つかった階層まで閉じる
@@ -88,7 +86,7 @@ public struct DocumentDecoder: Sendable {
                     // 開きタグ
                     var endPos = nextPos
                     var inQuotes = false
-                    var quoteByte: UInt8 = 0x22 // '"'
+                    var quoteByte = UInt8(ascii: "\"")
 
                     while endPos < endIndex {
                         let byte = utf8[endPos]
@@ -96,10 +94,10 @@ public struct DocumentDecoder: Sendable {
                             if byte == quoteByte {
                                 inQuotes = false
                             }
-                        } else if byte == 0x22 || byte == 0x27 { // '"' or '\''
+                        } else if byte == UInt8(ascii: "\"") || byte == UInt8(ascii: "'") {
                             inQuotes = true
                             quoteByte = byte
-                        } else if byte == 0x3E { // '>'
+                        } else if byte == UInt8(ascii: ">") {
                             break
                         }
                         utf8.formIndex(after: &endPos)
@@ -152,7 +150,7 @@ public struct DocumentDecoder: Sendable {
             } else {
                 // テキストノード
                 var endPos = pos
-                while endPos < endIndex && utf8[endPos] != 0x3C { // '<'
+                while endPos < endIndex && utf8[endPos] != UInt8(ascii: "<") {
                     utf8.formIndex(after: &endPos)
                 }
 
@@ -168,22 +166,25 @@ public struct DocumentDecoder: Sendable {
         return rootNode
     }
 
-    private func findHTMLCommentEnd(in utf8: String.UTF8View, from start: String.Index) -> String.Index? {
-        let endIndex = utf8.endIndex
-        let i1 = utf8.index(after: start)
-        guard i1 < endIndex, utf8[i1] == 0x21 else { return nil } // '!'
-        let i2 = utf8.index(after: i1)
-        guard i2 < endIndex, utf8[i2] == 0x2D else { return nil } // '-'
-        let i3 = utf8.index(after: i2)
-        guard i3 < endIndex, utf8[i3] == 0x2D else { return nil } // '-'
+    private func trimWhitespace(_ substring: Substring) -> Substring {
+        var result = substring.drop(while: \.isWhitespace)
+        while let last = result.last, last.isWhitespace {
+            result = result.dropLast()
+        }
+        return result
+    }
 
-        var cursor = utf8.index(after: i3)
+    private func findHTMLCommentEnd(in utf8: String.UTF8View, from start: String.Index) -> String.Index? {
+        guard utf8[start...].starts(with: "<!--".utf8) else { return nil }
+
+        let endIndex = utf8.endIndex
+        var cursor = utf8.index(start, offsetBy: 4)
         while cursor < endIndex {
-            if utf8[cursor] == 0x2D { // '-'
+            if utf8[cursor] == UInt8(ascii: "-") {
                 let n1 = utf8.index(after: cursor)
-                if n1 < endIndex && utf8[n1] == 0x2D { // '-'
+                if n1 < endIndex && utf8[n1] == UInt8(ascii: "-") {
                     let n2 = utf8.index(after: n1)
-                    if n2 < endIndex && utf8[n2] == 0x3E { // '>'
+                    if n2 < endIndex && utf8[n2] == UInt8(ascii: ">") {
                         return utf8.index(after: n2)
                     }
                 }
@@ -200,15 +201,13 @@ public struct DocumentDecoder: Sendable {
         var pos = utf8.startIndex
 
         while pos < endIndex {
-            // Skip ASCII/Unicode whitespace
             while pos < endIndex && isASCIIWhitespace(utf8[pos]) {
                 utf8.formIndex(after: &pos)
             }
             if pos >= endIndex { break }
 
-            // Attribute name
             let nameStart = pos
-            while pos < endIndex && utf8[pos] != 0x3D && !isASCIIWhitespace(utf8[pos]) { // '='
+            while pos < endIndex && utf8[pos] != UInt8(ascii: "=") && !isASCIIWhitespace(utf8[pos]) {
                 utf8.formIndex(after: &pos)
             }
             let name = String(attributeSlice[nameStart..<pos])
@@ -219,7 +218,7 @@ public struct DocumentDecoder: Sendable {
 
             var value = ""
 
-            if pos < endIndex && utf8[pos] == 0x3D { // '='
+            if pos < endIndex && utf8[pos] == UInt8(ascii: "=") {
                 utf8.formIndex(after: &pos)
 
                 while pos < endIndex && isASCIIWhitespace(utf8[pos]) {
@@ -228,7 +227,7 @@ public struct DocumentDecoder: Sendable {
 
                 if pos < endIndex {
                     let byte = utf8[pos]
-                    if byte == 0x22 || byte == 0x27 { // '"' or '\''
+                    if byte == UInt8(ascii: "\"") || byte == UInt8(ascii: "'") {
                         let quoteByte = byte
                         utf8.formIndex(after: &pos)
                         let valueStart = pos
@@ -243,7 +242,7 @@ public struct DocumentDecoder: Sendable {
                         }
                     } else {
                         let valueStart = pos
-                        while pos < endIndex && !isASCIIWhitespace(utf8[pos]) && utf8[pos] != 0x3E { // '>'
+                        while pos < endIndex && !isASCIIWhitespace(utf8[pos]) && utf8[pos] != UInt8(ascii: ">") {
                             utf8.formIndex(after: &pos)
                         }
                         value = String(attributeSlice[valueStart..<pos])
@@ -261,7 +260,11 @@ public struct DocumentDecoder: Sendable {
 
     @inline(__always)
     private func isASCIIWhitespace(_ byte: UInt8) -> Bool {
-        byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0D || byte == 0x0C
+        byte == UInt8(ascii: " ")
+            || byte == UInt8(ascii: "\t")
+            || byte == UInt8(ascii: "\n")
+            || byte == UInt8(ascii: "\r")
+            || byte == 0x0C
     }
 
     fileprivate static let selfClosingTags: Set<String> = [
@@ -274,12 +277,7 @@ public struct DocumentDecoder: Sendable {
     }
 
     private func hasNonWhitespace(_ text: Substring) -> Bool {
-        for char in text {
-            if !char.isWhitespace && !char.isNewline {
-                return true
-            }
-        }
-        return false
+        text.contains { !$0.isWhitespace }
     }
 
     private func isSignificantWhitespace(_ text: Substring) -> Bool {

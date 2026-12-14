@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 public enum InvisibleAttribute: CodableAttributedStringKey {
     public typealias Value = String

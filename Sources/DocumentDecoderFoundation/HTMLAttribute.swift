@@ -1,10 +1,10 @@
-import Foundation
+public import Foundation
 #if canImport(UIKit)
-import UIKit
+public import UIKit
 #endif
 
 #if canImport(AppKit)
-import AppKit
+public import AppKit
 #endif
 
 public enum HTMLAttribute: CodableAttributedStringKey {

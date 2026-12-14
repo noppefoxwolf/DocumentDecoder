@@ -77,10 +77,10 @@ struct DocumentDecoderTests {
         #expect(node.decodeHTMLEntities("&psi;") == "ψ")
         #expect(node.decodeHTMLEntities("&NotGreaterSlantEqual;") == "⩾̸")
         #expect(node.decodeHTMLEntities("&vfr;") == "𝔳")
-        #expect(entiries.count == 2125)
+        #expect(entities.count == 2125)
         #expect(node.decodeHTMLEntities("&equals;") == "=")
-        #expect(entiries.keys.allSatisfy { !$0.isEmpty })
-        #expect(entiries.values.allSatisfy { !$0.isEmpty })
+        #expect(entities.keys.allSatisfy { !$0.isEmpty })
+        #expect(entities.values.allSatisfy { !$0.isEmpty })
     }
 
     @Test

@@ -1,5 +1,5 @@
-import Foundation
-import DocumentDecoder
+public import Foundation
+public import DocumentDecoder
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)
@@ -14,13 +14,13 @@ extension DocumentDecoder {
         "section", "article", "header", "footer", "nav", "aside"
     ]
 
-    public func decode(from string: String) throws -> AttributedString {
+    public func decode(from string: String) throws(DocumentDecoderError) -> AttributedString {
         let rootNode: HTMLNode = try decode(from: string)
-        let attributedString = try attributedString(from: rootNode)
+        let attributedString = attributedString(from: rootNode)
 
         let characters = attributedString.characters
-        guard let firstNonWhitespace = characters.firstIndex(where: { !$0.isWhitespace && !$0.isNewline }),
-              let lastNonWhitespace = characters.lastIndex(where: { !$0.isWhitespace && !$0.isNewline }) else {
+        guard let firstNonWhitespace = characters.firstIndex(where: { !$0.isWhitespace }),
+              let lastNonWhitespace = characters.lastIndex(where: { !$0.isWhitespace }) else {
             return AttributedString()
         }
 
@@ -31,18 +31,18 @@ extension DocumentDecoder {
         return AttributedString(attributedString[firstNonWhitespace..<trimmedEnd])
     }
 
-    private func attributedString(from node: HTMLNode) throws -> AttributedString {
+    private func attributedString(from node: HTMLNode) -> AttributedString {
         var result = AttributedString()
 
         switch node.type {
         case .document:
             for child in node.children {
-                let childAttributedString = try attributedString(from: child)
-                result.append(childAttributedString)
+                result.append(attributedString(from: child))
             }
 
         case .element:
-            if hasInvisibleClass(node) || hasQuoteInlineParagraph(node) || hasReferenceLinkInlineElement(node) {
+            if hasClass(node, matching: { $0 == "invisible" || $0 == "reference-link-inline" }) ||
+               (node.name?.lowercased() == "p" && hasClass(node, matching: { $0 == "quote-inline" })) {
                 let original = extractText(from: node)
                 if !original.isEmpty {
                     var container = AttributeContainer()
@@ -61,7 +61,7 @@ extension DocumentDecoder {
             }
 
             for child in node.children {
-                var childAttributedString = try attributedString(from: child)
+                var childAttributedString = attributedString(from: child)
 
                 if !childAttributedString.characters.isEmpty {
                     mergeElementAttributes(attributes, into: &childAttributedString)
@@ -70,7 +70,7 @@ extension DocumentDecoder {
                 result.append(childAttributedString)
             }
 
-            if hasEllipsisClass(node) && !result.characters.isEmpty {
+            if hasClass(node, matching: { $0.contains("ellipsis") }) && !result.characters.isEmpty {
                 trimTrailingWhitespace(in: &result)
                 var container = AttributeContainer()
                 container.ellipsis = String(result.characters)
@@ -83,7 +83,7 @@ extension DocumentDecoder {
                 if node.name?.lowercased() == "p" {
                     if !endsWithNewline {
                         result.append(AttributedString("\n\n"))
-                    } else if !endsWithDoubleNewline(chars) {
+                    } else if !chars.suffix(2).elementsEqual("\n\n") {
                         result.append(AttributedString("\n"))
                     }
                 } else if !endsWithNewline {
@@ -132,16 +132,6 @@ extension DocumentDecoder {
         } else {
             attributedString = AttributedString()
         }
-    }
-
-    private func endsWithDoubleNewline(_ chars: AttributedString.CharacterView) -> Bool {
-        guard chars.last == "\n",
-              let lastIndex = chars.indices.last,
-              lastIndex > chars.startIndex else {
-            return false
-        }
-        let prevIndex = chars.index(before: lastIndex)
-        return chars[prevIndex] == "\n"
     }
 
     private func attributesForElement(_ node: HTMLNode) -> AttributeContainer {
@@ -206,32 +196,10 @@ extension DocumentDecoder {
         }
     }
 
-    private func hasEllipsisClass(_ node: HTMLNode) -> Bool {
+    private func hasClass(_ node: HTMLNode, matching predicate: (String) -> Bool) -> Bool {
         guard let classAttribute = node.getAttribute("class") else {
             return false
         }
-        return classAttribute.split(whereSeparator: \.isWhitespace).contains { $0.lowercased().contains("ellipsis") }
-    }
-
-    private func hasInvisibleClass(_ node: HTMLNode) -> Bool {
-        guard let classAttribute = node.getAttribute("class") else {
-            return false
-        }
-        return classAttribute.split(whereSeparator: \.isWhitespace).contains { $0.lowercased() == "invisible" }
-    }
-
-    private func hasQuoteInlineParagraph(_ node: HTMLNode) -> Bool {
-        guard node.name?.lowercased() == "p",
-              let classAttribute = node.getAttribute("class") else {
-            return false
-        }
-        return classAttribute.split(whereSeparator: \.isWhitespace).contains { $0.lowercased() == "quote-inline" }
-    }
-
-    private func hasReferenceLinkInlineElement(_ node: HTMLNode) -> Bool {
-        guard let classAttribute = node.getAttribute("class") else {
-            return false
-        }
-        return classAttribute.split(whereSeparator: \.isWhitespace).contains { $0.lowercased() == "reference-link-inline" }
+        return classAttribute.split(whereSeparator: \.isWhitespace).contains { predicate($0.lowercased()) }
     }
 }
