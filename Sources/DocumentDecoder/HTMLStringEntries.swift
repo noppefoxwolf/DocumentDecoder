@@ -1,2127 +1,2159 @@
-let entiries: [String : String] = [
-    "gne" : "⪈",
-    "zeetrf" : "ℨ",
-    "otimes" : "⊗",
-    "ocir" : "⊚",
-    "rightharpoonup" : "⇀",
-    "star" : "☆",
-    "bottom" : "⊥",
-    "SquareSupersetEqual" : "⊒",
-    "bsemi" : "⁏",
-    "midast" : "*",
-    "IJlig" : "Ĳ",
-    "angrtvbd" : "⦝",
-    "Lstrok" : "Ł",
-    "notniva" : "∌",
-    "csup" : "⫐",
-    "diams" : "♦",
-    "Downarrow" : "⇓",
-    "Wedge" : "⋀",
-    "Zfr" : "ℨ",
-    "NotLeftTriangleEqual" : "⋬",
-    "lbrack" : "[",
-    "circleddash" : "⊝",
-    "rightarrow" : "→",
-    "nVDash" : "⊯",
-    "bigodot" : "⨀",
-    "LeftDownVector" : "⇃",
-    "roarr" : "⇾",
-    "leftrightsquigarrow" : "↭",
-    "ssetmn" : "∖",
-    "piv" : "ϖ",
-    "plustwo" : "⨧",
-    "llarr" : "⇇",
-    "bemptyv" : "⦰",
-    "Sacute" : "Ś",
-    "Cap" : "⋒",
-    "duhar" : "⥯",
-    "xcap" : "⋂",
-    "TildeFullEqual" : "≅",
-    "cirscir" : "⧂",
-    "InvisibleTimes" : "⁢",
-    "boxv" : "│",
-    "gimel" : "ℷ",
-    "frac12" : "½",
-    "lrhard" : "⥭",
-    "NotGreaterSlantEqual" : "⩾̸",
-    "cupor" : "⩅",
-    "Fouriertrf" : "ℱ",
-    "prnsim" : "⋨",
-    "sup" : "⊃",
-    "abreve" : "ă",
-    "vfr" : "𝔳",
-    "iiint" : "∭",
-    "Psi" : "Ψ",
-    "yfr" : "𝔶",
-    "mdash" : "—",
-    "iiiint" : "⨌",
-    "olcir" : "⦾",
-    "rHar" : "⥤",
-    "cupbrcap" : "⩈",
-    "gbreve" : "ğ",
-    "mumap" : "⊸",
-    "subset" : "⊂",
-    "lpar" : "(",
-    "ogt" : "⧁",
-    "raquo" : "»",
-    "eta" : "η",
-    "swnwar" : "⤪",
-    "vcy" : "в",
-    "vBar" : "⫨",
-    "uuarr" : "⇈",
-    "puncsp" : " ",
-    "VeryThinSpace" : " ",
-    "UpperRightArrow" : "↗",
-    "leftrightarrow" : "↔",
-    "shchcy" : "щ",
-    "wopf" : "𝕨",
-    "ffr" : "𝔣",
-    "Amacr" : "Ā",
-    "orv" : "⩛",
-    "dlcrop" : "⌍",
-    "leftharpoondown" : "↽",
-    "rbrkslu" : "⦐",
-    "realpart" : "ℜ",
-    "nsub" : "⊄",
-    "iecy" : "е",
-    "ubreve" : "ŭ",
-    "UnderBrace" : "⏟",
-    "sce" : "⪰",
-    "ngsim" : "≵",
-    "nlsim" : "≴",
-    "ggg" : "⋙",
-    "ifr" : "𝔦",
-    "thetasym" : "ϑ",
-    "neArr" : "⇗",
-    "mapstoup" : "↥",
-    "succcurlyeq" : "≽",
-    "Qopf" : "ℚ",
-    "boxuL" : "╛",
-    "leftleftarrows" : "⇇",
-    "supplus" : "⫀",
-    "vangrt" : "⦜",
-    "lesdoto" : "⪁",
-    "uarr" : "↑",
-    "dtri" : "▿",
-    "OverParenthesis" : "⏜",
-    "emptyset" : "∅",
-    "smt" : "⪪",
-    "top" : "⊤",
-    "Mellintrf" : "ℳ",
-    "vprop" : "∝",
-    "nwarrow" : "↖",
-    "fnof" : "ƒ",
-    "fflig" : "ﬀ",
-    "Tscr" : "𝒯",
-    "downharpoonright" : "⇂",
-    "ulcorn" : "⌜",
-    "rbrack" : "]",
-    "nleqslant" : "⩽̸",
-    "Vert" : "‖",
-    "Supset" : "⋑",
-    "eqcirc" : "≖",
-    "NotSucceedsTilde" : "≿̸",
-    "propto" : "∝",
-    "Ycirc" : "Ŷ",
-    "Emacr" : "Ē",
-    "setminus" : "∖",
-    "it" : "⁢",
-    "egrave" : "è",
-    "Vdash" : "⊩",
-    "nleq" : "≰",
-    "mid" : "∣",
-    "ic" : "⁣",
-    "Tab" : "    ",
-    "HARDcy" : "Ъ",
-    "PrecedesEqual" : "⪯",
-    "subsup" : "⫓",
-    "RightUpTeeVector" : "⥜",
-    "twoheadleftarrow" : "↞",
-    "ring" : "˚",
-    "Larr" : "↞",
-    "dtdot" : "⋱",
-    "CircleMinus" : "⊖",
-    "sfrown" : "⌢",
-    "Mu" : "Μ",
-    "acute" : "´",
-    "Imacr" : "Ī",
-    "spadesuit" : "♠",
-    "bcy" : "б",
-    "roplus" : "⨮",
-    "exponentiale" : "ⅇ",
-    "Dagger" : "‡",
-    "Lleftarrow" : "⇚",
-    "vee" : "∨",
-    "ohm" : "Ω",
-    "edot" : "ė",
-    "rho" : "ρ",
-    "PlusMinus" : "±",
-    "tscy" : "ц",
-    "NotEqualTilde" : "≂̸",
-    "jopf" : "𝕛",
-    "bsim" : "∽",
-    "lArr" : "⇐",
-    "triangleleft" : "◃",
-    "gdot" : "ġ",
-    "SupersetEqual" : "⊇",
-    "NotHumpDownHump" : "≎̸",
-    "notnivb" : "⋾",
-    "plusdu" : "⨥",
-    "NestedLessLess" : "≪",
-    "mfr" : "𝔪",
-    "blacksquare" : "▪",
-    "curlyeqsucc" : "⋟",
-    "incare" : "℅",
-    "lvnE" : "≨︀",
-    "fllig" : "ﬂ",
-    "curarrm" : "⤼",
-    "Barv" : "⫧",
-    "npre" : "⪯̸",
-    "Gcedil" : "Ģ",
-    "Kfr" : "𝔎",
-    "SquareSubset" : "⊏",
-    "NotRightTriangle" : "⋫",
-    "ngeqslant" : "⩾̸",
-    "DoubleRightTee" : "⊨",
-    "LeftTeeArrow" : "↤",
-    "CHcy" : "Ч",
-    "there4" : "∴",
-    "num" : "#",
-    "drcrop" : "⌌",
-    "blacktriangle" : "▴",
-    "lhard" : "↽",
-    "UnderParenthesis" : "⏝",
-    "Qfr" : "𝔔",
-    "Lacute" : "Ĺ",
-    "Fscr" : "ℱ",
-    "cap" : "∩",
-    "NonBreakingSpace" : " ",
-    "Bernoullis" : "ℬ",
-    "gvnE" : "≩︀",
-    "twoheadrightarrow" : "↠",
-    "Scy" : "С",
-    "Aacute" : "Á",
-    "eogon" : "ę",
-    "suplarr" : "⥻",
-    "nLt" : "≪⃒",
-    "boxH" : "═",
-    "Mscr" : "ℳ",
-    "NotDoubleVerticalBar" : "∦",
-    "multimap" : "⊸",
-    "Ubreve" : "Ŭ",
-    "ThickSpace" : "  ",
-    "ndash" : "–",
-    "frasl" : "⁄",
-    "acE" : "∾̳",
-    "boxvr" : "├",
-    "yopf" : "𝕪",
-    "looparrowleft" : "↫",
-    "crarr" : "↵",
-    "ntlg" : "≸",
-    "csupe" : "⫒",
-    "jscr" : "𝒿",
-    "nwarhk" : "⤣",
-    "NotSucceeds" : "⊁",
-    "barvee" : "⊽",
-    "Not" : "⫬",
-    "DownLeftTeeVector" : "⥞",
-    "cudarrr" : "⤵",
-    "nLeftrightarrow" : "⇎",
-    "LeftUpTeeVector" : "⥠",
-    "imagline" : "ℐ",
-    "Cfr" : "ℭ",
-    "UpTeeArrow" : "↥",
-    "backsim" : "∽",
-    "or" : "∨",
-    "ycirc" : "ŷ",
-    "dcaron" : "ď",
-    "iuml" : "ï",
-    "ljcy" : "љ",
-    "prcue" : "≼",
-    "LeftUpDownVector" : "⥑",
-    "rightleftharpoons" : "⇌",
-    "dbkarow" : "⤏",
-    "rhard" : "⇁",
-    "hookrightarrow" : "↪",
-    "dzcy" : "џ",
-    "Superset" : "⊃",
-    "ncongdot" : "⩭̸",
-    "lsqb" : "[",
-    "angrt" : "∟",
-    "nwarr" : "↖",
-    "cent" : "¢",
-    "GreaterGreater" : "⪢",
-    "COPY" : "©",
-    "ecir" : "≖",
-    "nge" : "≱",
-    "plussim" : "⨦",
-    "parsim" : "⫳",
-    "srarr" : "→",
-    "Ycy" : "Ы",
-    "infin" : "∞",
-    "Because" : "∵",
-    "xvee" : "⋁",
-    "Phi" : "Φ",
-    "supsim" : "⫈",
-    "nleftarrow" : "↚",
-    "RightCeiling" : "⌉",
-    "ascr" : "𝒶",
-    "frac34" : "¾",
-    "nprcue" : "⋠",
-    "Gammad" : "Ϝ",
-    "rdca" : "⤷",
-    "rangle" : "⟩",
-    "nles" : "⩽̸",
-    "suphsub" : "⫗",
-    "Leftarrow" : "⇐",
-    "thinsp" : " ",
-    "simgE" : "⪠",
-    "emsp14" : " ",
-    "triplus" : "⨹",
-    "vArr" : "⇕",
-    "HilbertSpace" : "ℋ",
-    "rbrksld" : "⦎",
-    "Xi" : "Ξ",
-    "vartriangleright" : "⊳",
-    "boxdl" : "┐",
-    "PrecedesTilde" : "≾",
-    "rbbrk" : "❳",
-    "les" : "⩽",
-    "Uacute" : "Ú",
-    "rtrif" : "▸",
-    "boxuR" : "╘",
-    "ldsh" : "↲",
-    "Assign" : "≔",
-    "horbar" : "―",
-    "boxHD" : "╦",
-    "SuchThat" : "∋",
-    "apid" : "≋",
-    "dotplus" : "∔",
-    "rmoustache" : "⎱",
-    "cularrp" : "⤽",
-    "latail" : "⤙",
-    "Lsh" : "↰",
-    "NegativeThickSpace" : "​",
-    "lozf" : "⧫",
-    "nsubE" : "⫅̸",
-    "geq" : "≥",
-    "rcaron" : "ř",
-    "real" : "ℜ",
-    "nvsim" : "∼⃒",
-    "DoubleLeftTee" : "⫤",
-    "succeq" : "⪰",
-    "cross" : "✗",
-    "Square" : "□",
-    "acd" : "∿",
-    "diam" : "⋄",
-    "angrtvb" : "⊾",
-    "xcirc" : "◯",
-    "boxVl" : "╢",
-    "ofcir" : "⦿",
-    "DownRightVector" : "⇁",
-    "leftrightharpoons" : "⇋",
-    "PrecedesSlantEqual" : "≼",
-    "frac13" : "⅓",
-    "simlE" : "⪟",
-    "omacr" : "ō",
-    "Yacute" : "Ý",
-    "Star" : "⋆",
-    "njcy" : "њ",
-    "dharl" : "⇃",
-    "sscr" : "𝓈",
-    "RightUpDownVector" : "⥏",
-    "Uscr" : "𝒰",
-    "Cup" : "⋓",
-    "Gcy" : "Г",
-    "zcy" : "з",
-    "gscr" : "ℊ",
-    "yscr" : "𝓎",
-    "omega" : "ω",
-    "Eta" : "Η",
-    "Oacute" : "Ó",
-    "uwangle" : "⦧",
-    "rang" : "⟩",
-    "Vcy" : "В",
-    "angmsdad" : "⦫",
-    "lg" : "≶",
-    "THORN" : "Þ",
-    "ltrif" : "◂",
-    "circlearrowleft" : "↺",
-    "TSHcy" : "Ћ",
-    "preccurlyeq" : "≼",
-    "weierp" : "℘",
-    "thickapprox" : "≈",
-    "backprime" : "‵",
-    "naturals" : "ℕ",
-    "in" : "∈",
-    "elsdot" : "⪗",
-    "gtrsim" : "≳",
-    "frac38" : "⅜",
-    "Vfr" : "𝔙",
-    "RBarr" : "⤐",
-    "nvlArr" : "⤂",
-    "rightharpoondown" : "⇁",
-    "isinsv" : "⋳",
-    "supedot" : "⫄",
-    "UpDownArrow" : "↕",
-    "ngE" : "≧̸",
-    "upsilon" : "υ",
-    "pi" : "π",
-    "Uuml" : "Ü",
-    "cupdot" : "⊍",
-    "scpolint" : "⨓",
-    "hcirc" : "ĥ",
-    "NotGreater" : "≯",
-    "bprime" : "‵",
-    "Or" : "⩔",
-    "RuleDelayed" : "⧴",
-    "cuesc" : "⋟",
-    "dfr" : "𝔡",
-    "blk12" : "▒",
-    "RightTriangleEqual" : "⊵",
-    "circledast" : "⊛",
-    "DownBreve" : "̑",
-    "Iuml" : "Ï",
-    "minusd" : "∸",
-    "Otimes" : "⨷",
-    "ldrdhar" : "⥧",
-    "asymp" : "≈",
-    "DotDot" : "⃜",
-    "andand" : "⩕",
-    "ntrianglerighteq" : "⋭",
-    "jukcy" : "є",
-    "ange" : "⦤",
-    "Otilde" : "Õ",
-    "nvle" : "≤⃒",
-    "DoubleUpArrow" : "⇑",
-    "eopf" : "𝕖",
-    "ncong" : "≇",
-    "lAtail" : "⤛",
-    "macr" : "¯",
-    "isins" : "⋴",
-    "uhblk" : "▀",
-    "Uarr" : "↟",
-    "Sigma" : "Σ",
-    "bigtriangleup" : "△",
-    "dscy" : "ѕ",
-    "Zcaron" : "Ž",
-    "Ucirc" : "Û",
-    "rlm" : "‏",
-    "scy" : "с",
-    "planck" : "ℏ",
-    "zeta" : "ζ",
-    "gnapprox" : "⪊",
-    "GreaterTilde" : "≳",
-    "nsmid" : "∤",
-    "realine" : "ℛ",
-    "Jcirc" : "Ĵ",
-    "rpar" : ")",
-    "FilledSmallSquare" : "◼",
-    "HumpDownHump" : "≎",
-    "GreaterSlantEqual" : "⩾",
-    "sqcups" : "⊔︀",
-    "DownLeftVectorBar" : "⥖",
-    "smid" : "∣",
-    "boxh" : "─",
-    "ccedil" : "ç",
-    "DoubleUpDownArrow" : "⇕",
-    "Dot" : "¨",
-    "intercal" : "⊺",
-    "wedbar" : "⩟",
-    "Beta" : "Β",
-    "DownLeftRightVector" : "⥐",
-    "RightVectorBar" : "⥓",
-    "geqslant" : "⩾",
-    "SquareIntersection" : "⊓",
-    "curren" : "¤",
-    "range" : "⦥",
-    "yuml" : "ÿ",
-    "rightrightarrows" : "⇉",
-    "kopf" : "𝕜",
-    "lrtri" : "⊿",
-    "DScy" : "Ѕ",
-    "reals" : "ℝ",
-    "boxdr" : "┌",
-    "umacr" : "ū",
-    "LessSlantEqual" : "⩽",
-    "gneq" : "⪈",
-    "oline" : "‾",
-    "ufr" : "𝔲",
-    "Ncedil" : "Ņ",
-    "Ufr" : "𝔘",
-    "Cconint" : "∰",
-    "ovbar" : "⌽",
-    "comma" : ",",
-    "sext" : "✶",
-    "larrlp" : "↫",
-    "Ccirc" : "Ĉ",
-    "cupcup" : "⩊",
-    "VerticalBar" : "∣",
-    "racute" : "ŕ",
-    "hercon" : "⊹",
-    "alefsym" : "ℵ",
-    "DJcy" : "Ђ",
-    "ccupssm" : "⩐",
-    "ccaron" : "č",
-    "parallel" : "∥",
-    "pcy" : "п",
-    "Backslash" : "∖",
-    "Lfr" : "𝔏",
-    "NotLessGreater" : "≸",
-    "malt" : "✠",
-    "vartheta" : "ϑ",
-    "xlArr" : "⟸",
-    "sung" : "♪",
-    "beth" : "ℶ",
-    "dArr" : "⇓",
-    "emacr" : "ē",
-    "ShortDownArrow" : "↓",
-    "ZeroWidthSpace" : "​",
-    "Vopf" : "𝕍",
-    "dd" : "ⅆ",
-    "rect" : "▭",
-    "langd" : "⦑",
-    "ulcrop" : "⌏",
-    "angsph" : "∢",
-    "PartialD" : "∂",
-    "Lt" : "≪",
-    "sigmaf" : "ς",
-    "isinv" : "∈",
-    "Sscr" : "𝒮",
-    "harrcir" : "⥈",
-    "bne" : "=⃥",
-    "bigsqcup" : "⨆",
-    "bigoplus" : "⨁",
-    "NotEqual" : "≠",
-    "nvltrie" : "⊴⃒",
-    "nle" : "≰",
-    "lessdot" : "⋖",
-    "curarr" : "↷",
-    "Sub" : "⋐",
-    "Odblac" : "Ő",
-    "Sup" : "⋑",
-    "lopar" : "⦅",
-    "notnivc" : "⋽",
-    "scnsim" : "⋩",
-    "Kappa" : "Κ",
-    "nsubseteq" : "⊈",
-    "precsim" : "≾",
-    "Cacute" : "Ć",
-    "IOcy" : "Ё",
-    "bullet" : "•",
-    "mapstoleft" : "↤",
-    "sube" : "⊆",
-    "UnionPlus" : "⊎",
-    "acirc" : "â",
-    "esim" : "≂",
-    "plus" : "+",
-    "NotGreaterLess" : "≹",
-    "nlarr" : "↚",
-    "tprime" : "‴",
-    "langle" : "⟨",
-    "notin" : "∉",
-    "amalg" : "⨿",
-    "xi" : "ξ",
-    "qfr" : "𝔮",
-    "awint" : "⨑",
-    "RightDownVector" : "⇂",
-    "gtreqless" : "⋛",
-    "TildeEqual" : "≃",
-    "dscr" : "𝒹",
-    "lcaron" : "ľ",
-    "doteq" : "≐",
-    "Nopf" : "ℕ",
-    "thksim" : "∼",
-    "plankv" : "ℏ",
-    "EmptySmallSquare" : "◻",
-    "Hopf" : "ℍ",
-    "rarrfs" : "⤞",
-    "uharl" : "↿",
-    "boxVR" : "╠",
-    "gnap" : "⪊",
-    "nspar" : "∦",
-    "NotLessTilde" : "≴",
-    "die" : "¨",
-    "semi" : ";",
-    "igrave" : "ì",
-    "bnequiv" : "≡⃥",
-    "Darr" : "↡",
-    "sqcup" : "⊔",
-    "egsdot" : "⪘",
-    "geqq" : "≧",
-    "Subset" : "⋐",
-    "brvbar" : "¦",
-    "LeftTee" : "⊣",
-    "Delta" : "Δ",
-    "NotLeftTriangleBar" : "⧏̸",
-    "rtri" : "▹",
-    "Hscr" : "ℋ",
-    "order" : "ℴ",
-    "nesear" : "⤨",
-    "gesles" : "⪔",
-    "verbar" : "|",
-    "nrtrie" : "⋭",
-    "QUOT" : #"""#,
-    "nprec" : "⊀",
-    "ecolon" : "≕",
-    "Lcaron" : "Ľ",
-    "shy" : "­",
-    "half" : "½",
-    "Igrave" : "Ì",
-    "boxVH" : "╬",
-    "apE" : "⩰",
-    "Bscr" : "ℬ",
-    "succ" : "≻",
-    "NotSupersetEqual" : "⊉",
-    "boxvR" : "╞",
-    "circledS" : "Ⓢ",
-    "prnap" : "⪹",
-    "RightFloor" : "⌋",
-    "ltquest" : "⩻",
-    "topcir" : "⫱",
-    "gg" : "≫",
-    "pound" : "£",
-    "Diamond" : "⋄",
-    "larrsim" : "⥳",
-    "backsimeq" : "⋍",
-    "boxvh" : "┼",
-    "aogon" : "ą",
-    "awconint" : "∳",
-    "nges" : "⩾̸",
-    "prec" : "≺",
-    "late" : "⪭",
-    "supe" : "⊇",
-    "ulcorner" : "⌜",
-    "ominus" : "⊖",
-    "oelig" : "œ",
-    "sqcaps" : "⊓︀",
-    "scaron" : "š",
-    "VerticalLine" : "|",
-    "qopf" : "𝕢",
-    "ratail" : "⤚",
-    "Sum" : "∑",
-    "oscr" : "ℴ",
-    "Wscr" : "𝒲",
-    "Implies" : "⇒",
-    "Epsilon" : "Ε",
-    "lesdotor" : "⪃",
-    "sqsubset" : "⊏",
-    "phiv" : "ϕ",
-    "Ocirc" : "Ô",
-    "gesdot" : "⪀",
-    "hellip" : "…",
-    "duarr" : "⇵",
-    "UpArrow" : "↑",
-    "gtrdot" : "⋗",
-    "zwnj" : "‌",
-    "lsquo" : "‘",
-    "el" : "⪙",
-    "NotPrecedesSlantEqual" : "⋠",
-    "sfr" : "𝔰",
-    "marker" : "▮",
-    "fjlig" : "fj",
-    "Longleftarrow" : "⟸",
-    "jcirc" : "ĵ",
-    "sup2" : "²",
-    "slarr" : "←",
-    "rbrke" : "⦌",
-    "odot" : "⊙",
-    "boxhU" : "╨",
-    "uogon" : "ų",
-    "kcedil" : "ķ",
-    "supset" : "⊃",
-    "Acirc" : "Â",
-    "OverBrace" : "⏞",
-    "nbump" : "≎̸",
-    "lsim" : "≲",
-    "diamond" : "⋄",
-    "equiv" : "≡",
-    "ycy" : "ы",
-    "emsp" : " ",
-    "tcy" : "т",
-    "NotVerticalBar" : "∤",
-    "Rho" : "Ρ",
-    "dollar" : "$",
-    "cemptyv" : "⦲",
-    "rangd" : "⦒",
-    "lEg" : "⪋",
-    "Acy" : "А",
-    "divideontimes" : "⋇",
-    "fscr" : "𝒻",
-    "subnE" : "⫋",
-    "map" : "↦",
-    "preceq" : "⪯",
-    "digamma" : "ϝ",
-    "Jcy" : "Й",
-    "rsqb" : "]",
-    "percnt" : "%",
-    "ropf" : "𝕣",
-    "osol" : "⊘",
-    "xopf" : "𝕩",
-    "napE" : "⩰̸",
-    "Egrave" : "È",
-    "plusacir" : "⨣",
-    "boxUR" : "╚",
-    "LeftArrowBar" : "⇤",
-    "DownArrowUpArrow" : "⇵",
-    "qint" : "⨌",
-    "eqsim" : "≂",
-    "homtht" : "∻",
-    "Pfr" : "𝔓",
-    "subsetneqq" : "⫋",
-    "Uopf" : "𝕌",
-    "RightUpVector" : "↾",
-    "Integral" : "∫",
-    "nmid" : "∤",
-    "succneqq" : "⪶",
-    "curvearrowright" : "↷",
-    "perp" : "⊥",
-    "ruluhar" : "⥨",
-    "Mcy" : "М",
-    "DoubleDot" : "¨",
-    "RightDownVectorBar" : "⥕",
-    "LeftCeiling" : "⌈",
-    "Rang" : "⟫",
-    "rdquo" : "”",
-    "urcorn" : "⌝",
-    "cupcap" : "⩆",
-    "rlarr" : "⇄",
-    "gesdoto" : "⪂",
-    "ensp" : " ",
-    "xwedge" : "⋀",
-    "boxUl" : "╜",
-    "uplus" : "⊎",
-    "AElig" : "Æ",
-    "harr" : "↔",
-    "micro" : "µ",
-    "LeftTeeVector" : "⥚",
-    "ShortRightArrow" : "→",
-    "part" : "∂",
-    "nsucceq" : "⪰̸",
-    "bot" : "⊥",
-    "larr" : "←",
-    "Scedil" : "Ş",
-    "Hfr" : "ℌ",
-    "DifferentialD" : "ⅆ",
-    "Kscr" : "𝒦",
-    "SOFTcy" : "Ь",
-    "imath" : "ı",
-    "cuepr" : "⋞",
-    "smashp" : "⨳",
-    "lurdshar" : "⥊",
-    "Gbreve" : "Ğ",
-    "ngtr" : "≯",
-    "Longrightarrow" : "⟹",
-    "alpha" : "α",
-    "notinvb" : "⋷",
-    "boxbox" : "⧉",
-    "bumpeq" : "≏",
-    "rbrace" : "}",
-    "parsl" : "⫽",
-    "Esim" : "⩳",
-    "hookleftarrow" : "↩",
-    "sqsubseteq" : "⊑",
-    "iukcy" : "і",
-    "Gt" : "≫",
-    "sdotb" : "⊡",
-    "nacute" : "ń",
-    "lE" : "≦",
-    "boxHU" : "╩",
-    "NotPrecedes" : "⊀",
-    "subdot" : "⪽",
-    "boxHu" : "╧",
-    "para" : "¶",
-    "yacute" : "ý",
-    "Wcirc" : "Ŵ",
-    "precnsim" : "⋨",
-    "dcy" : "д",
-    "solbar" : "⌿",
-    "UnderBracket" : "⎵",
-    "gtrarr" : "⥸",
-    "LowerRightArrow" : "↘",
-    "RightTriangleBar" : "⧐",
-    "rightarrowtail" : "↣",
-    "lneqq" : "≨",
-    "triminus" : "⨺",
-    "yacy" : "я",
-    "inodot" : "ı",
-    "xrArr" : "⟹",
-    "Gcirc" : "Ĝ",
-    "curlyeqprec" : "⋞",
-    "ffllig" : "ﬄ",
-    "lcedil" : "ļ",
-    "NotRightTriangleBar" : "⧐̸",
-    "scnap" : "⪺",
-    "angmsd" : "∡",
-    "prod" : "∏",
-    "intcal" : "⊺",
-    "RightDoubleBracket" : "⟧",
-    "vsupne" : "⊋︀",
-    "capdot" : "⩀",
-    "Idot" : "İ",
-    "jfr" : "𝔧",
-    "dwangle" : "⦦",
-    "vsubne" : "⊊︀",
-    "nvap" : "≍⃒",
-    "Utilde" : "Ũ",
-    "nLl" : "⋘̸",
-    "capand" : "⩄",
-    "Omacr" : "Ō",
-    "gnE" : "≩",
-    "Cayleys" : "ℭ",
-    "DoubleLongLeftArrow" : "⟸",
-    "CloseCurlyQuote" : "’",
-    "nsccue" : "⋡",
-    "bsime" : "⋍",
-    "leftarrowtail" : "↢",
-    "iquest" : "¿",
-    "TScy" : "Ц",
-    "le" : "≤",
-    "Congruent" : "≡",
-    "rightsquigarrow" : "↝",
-    "ShortUpArrow" : "↑",
-    "varsigma" : "ς",
-    "sim" : "∼",
-    "diamondsuit" : "♦",
-    "oslash" : "ø",
-    "Atilde" : "Ã",
-    "lHar" : "⥢",
-    "race" : "∽̱",
-    "utrif" : "▴",
-    "lesseqgtr" : "⋚",
-    "ropar" : "⦆",
-    "nVdash" : "⊮",
-    "vartriangleleft" : "⊲",
-    "rAtail" : "⤜",
-    "Coproduct" : "∐",
-    "DoubleContourIntegral" : "∯",
-    "Kopf" : "𝕂",
-    "asympeq" : "≍",
-    "hfr" : "𝔥",
-    "DownRightVectorBar" : "⥗",
-    "equals" : "=",
-    "Ecy" : "Э",
-    "bbrktbrk" : "⎶",
-    "jmath" : "ȷ",
-    "veebar" : "⊻",
-    "Proportional" : "∝",
-    "mscr" : "𝓂",
-    "colone" : "≔",
-    "circ" : "ˆ",
-    "LeftVectorBar" : "⥒",
-    "trianglerighteq" : "⊵",
-    "rcy" : "р",
-    "models" : "⊧",
-    "Ugrave" : "Ù",
-    "Yuml" : "Ÿ",
-    "SubsetEqual" : "⊆",
-    "Ccaron" : "Č",
-    "angmsdac" : "⦪",
-    "xsqcup" : "⨆",
-    "LeftVector" : "↼",
-    "nLeftarrow" : "⇍",
-    "Rscr" : "ℛ",
-    "ges" : "⩾",
-    "scsim" : "≿",
-    "uuml" : "ü",
-    "imagpart" : "ℑ",
-    "NoBreak" : "⁠",
-    "starf" : "★",
-    "Gg" : "⋙",
-    "gtrapprox" : "⪆",
-    "rrarr" : "⇉",
-    "xotime" : "⨂",
-    "Bfr" : "𝔅",
-    "rhov" : "ϱ",
-    "NJcy" : "Њ",
-    "approxeq" : "≊",
-    "blank" : "␣",
-    "nltrie" : "⋬",
-    "ratio" : "∶",
-    "Rfr" : "ℜ",
-    "LessFullEqual" : "≦",
-    "ape" : "≊",
-    "iff" : "⇔",
-    "eqslantgtr" : "⪖",
-    "subne" : "⊊",
-    "DD" : "ⅅ",
-    "gtreqqless" : "⪌",
-    "NotHumpEqual" : "≏̸",
-    "Gopf" : "𝔾",
-    "nsupseteq" : "⊉",
-    "ohbar" : "⦵",
-    "OpenCurlyQuote" : "‘",
-    "boxDl" : "╖",
-    "nlE" : "≦̸",
-    "primes" : "ℙ",
-    "UpArrowDownArrow" : "⇅",
-    "sqsupset" : "⊐",
-    "LowerLeftArrow" : "↙",
-    "Tau" : "Τ",
-    "simg" : "⪞",
-    "risingdotseq" : "≓",
-    "sigma" : "σ",
-    "ccups" : "⩌",
-    "leftarrow" : "←",
-    "lmidot" : "ŀ",
-    "utilde" : "ũ",
-    "flat" : "♭",
-    "nrarr" : "↛",
-    "imof" : "⊷",
-    "UpperLeftArrow" : "↖",
-    "rtimes" : "⋊",
-    "plusmn" : "±",
-    "lsaquo" : "‹",
-    "olcross" : "⦻",
-    "nvlt" : "<⃒",
-    "icirc" : "î",
-    "upsih" : "ϒ",
-    "lgE" : "⪑",
-    "RightTeeArrow" : "↦",
-    "precapprox" : "⪷",
-    "ouml" : "ö",
-    "Sc" : "⪼",
-    "uscr" : "𝓊",
-    "ocy" : "о",
-    "twixt" : "≬",
-    "ijlig" : "ĳ",
-    "timesb" : "⊠",
-    "pm" : "±",
-    "leg" : "⋚",
-    "lvertneqq" : "≨︀",
-    "harrw" : "↭",
-    "boxhD" : "╥",
-    "nlt" : "≮",
-    "ncedil" : "ņ",
-    "gl" : "≷",
-    "NotGreaterFullEqual" : "≧̸",
-    "mapsto" : "↦",
-    "bcong" : "≌",
-    "qprime" : "⁗",
-    "lozenge" : "◊",
-    "TRADE" : "™",
-    "zhcy" : "ж",
-    "downharpoonleft" : "⇃",
-    "Rarrtl" : "⤖",
-    "ocirc" : "ô",
-    "strns" : "¯",
-    "gneqq" : "≩",
-    "Zacute" : "Ź",
-    "rtrie" : "⊵",
-    "curlyvee" : "⋎",
-    "bbrk" : "⎵",
-    "nvgt" : ">⃒",
-    "LongLeftRightArrow" : "⟷",
-    "zwj" : "‍",
-    "vsubnE" : "⫋︀",
-    "GreaterEqualLess" : "⋛",
-    "tbrk" : "⎴",
-    "niv" : "∋",
-    "nparallel" : "∦",
-    "CloseCurlyDoubleQuote" : "”",
-    "leqq" : "≦",
-    "triangle" : "▵",
-    "seswar" : "⤩",
-    "OpenCurlyDoubleQuote" : "“",
-    "Ncaron" : "Ň",
-    "upuparrows" : "⇈",
-    "els" : "⪕",
-    "dfisht" : "⥿",
-    "triangledown" : "▿",
-    "succsim" : "≿",
-    "tritime" : "⨻",
-    "Euml" : "Ë",
-    "llhard" : "⥫",
-    "Jsercy" : "Ј",
-    "OverBracket" : "⎴",
-    "RightAngleBracket" : "⟩",
-    "upharpoonright" : "↾",
-    "ltri" : "◃",
-    "xhArr" : "⟺",
-    "profalar" : "⌮",
-    "nsube" : "⊈",
-    "Kcedil" : "Ķ",
-    "lesssim" : "≲",
-    "amacr" : "ā",
-    "utdot" : "⋰",
-    "Uparrow" : "⇑",
-    "dHar" : "⥥",
-    "drcorn" : "⌟",
-    "dtrif" : "▾",
-    "Lmidot" : "Ŀ",
-    "Rcy" : "Р",
-    "compfn" : "∘",
-    "epsiv" : "ϵ",
-    "divonx" : "⋇",
-    "pointint" : "⨕",
-    "hksearow" : "⤥",
-    "Qscr" : "𝒬",
-    "ecirc" : "ê",
-    "mlcp" : "⫛",
-    "prurel" : "⊰",
-    "copy" : "©",
-    "rpargt" : "⦔",
-    "olt" : "⧀",
-    "iota" : "ι",
-    "lap" : "⪅",
-    "Longleftrightarrow" : "⟺",
-    "notindot" : "⋵̸",
-    "subedot" : "⫃",
-    "zigrarr" : "⇝",
-    "nsqsube" : "⋢",
-    "SquareSubsetEqual" : "⊑",
-    "varsupsetneq" : "⊋︀",
-    "submult" : "⫁",
-    "exist" : "∃",
-    "urcrop" : "⌎",
-    "cong" : "≅",
-    "Wfr" : "𝔚",
-    "target" : "⌖",
-    "Xopf" : "𝕏",
-    "setmn" : "∖",
-    "Eacute" : "É",
-    "kjcy" : "ќ",
-    "succnapprox" : "⪺",
-    "gcy" : "г",
-    "RightTriangle" : "⊳",
-    "gtdot" : "⋗",
-    "nrarrc" : "⤳̸",
-    "lnsim" : "⋦",
-    "andd" : "⩜",
-    "iocy" : "ё",
-    "qscr" : "𝓆",
-    "DiacriticalGrave" : "`",
-    "LeftUpVectorBar" : "⥘",
-    "Tstrok" : "Ŧ",
-    "larrfs" : "⤝",
-    "uring" : "ů",
-    "NotTildeEqual" : "≄",
-    "kscr" : "𝓀",
-    "Udblac" : "Ű",
-    "ntriangleleft" : "⋪",
-    "Jfr" : "𝔍",
-    "Pcy" : "П",
-    "vellip" : "⋮",
-    "caron" : "ˇ",
-    "NotLessSlantEqual" : "⩽̸",
-    "boxminus" : "⊟",
-    "rharul" : "⥬",
-    "cularr" : "↶",
-    "iiota" : "℩",
-    "Ograve" : "Ò",
-    "Iukcy" : "І",
-    "DownArrowBar" : "⤓",
-    "trianglelefteq" : "⊴",
-    "pitchfork" : "⋔",
-    "origof" : "⊶",
-    "kgreen" : "ĸ",
-    "tfr" : "𝔱",
-    "comp" : "∁",
-    "xuplus" : "⨄",
-    "DownTeeArrow" : "↧",
-    "nleqq" : "≦̸",
-    "ddagger" : "‡",
-    "ldrushar" : "⥋",
-    "lfr" : "𝔩",
-    "longleftarrow" : "⟵",
-    "siml" : "⪝",
-    "NotSuperset" : "⊃⃒",
-    "ncup" : "⩂",
-    "rarrhk" : "↪",
-    "boxtimes" : "⊠",
-    "AMP" : "&",
-    "NotGreaterEqual" : "≱",
-    "DotEqual" : "≐",
-    "sigmav" : "ς",
-    "shortmid" : "∣",
-    "NotSquareSubset" : "⊏̸",
-    "dashv" : "⊣",
-    "Escr" : "ℰ",
-    "auml" : "ä",
-    "rsaquo" : "›",
-    "Edot" : "Ė",
-    "Upsi" : "ϒ",
-    "planckh" : "ℎ",
-    "nsupe" : "⊉",
-    "erarr" : "⥱",
-    "efr" : "𝔢",
-    "Agrave" : "À",
-    "gcirc" : "ĝ",
-    "nang" : "∠⃒",
-    "Hacek" : "ˇ",
-    "simplus" : "⨤",
-    "Mopf" : "𝕄",
-    "cacute" : "ć",
-    "Sqrt" : "√",
-    "DoubleLeftRightArrow" : "⇔",
-    "chcy" : "ч",
-    "caret" : "⁁",
-    "nvge" : "≥⃒",
-    "xnis" : "⋻",
-    "NotSquareSuperset" : "⊐̸",
-    "simne" : "≆",
-    "Sopf" : "𝕊",
-    "beta" : "β",
-    "ltlarr" : "⥶",
-    "searhk" : "⤥",
-    "vert" : "|",
-    "dotsquare" : "⊡",
-    "Rcedil" : "Ŗ",
-    "rdsh" : "↳",
-    "ucy" : "у",
-    "scE" : "⪴",
-    "nvdash" : "⊬",
-    "varphi" : "ϕ",
-    "LeftTriangle" : "⊲",
-    "prime" : "′",
-    "Cross" : "⨯",
-    "Gamma" : "Γ",
-    "lAarr" : "⇚",
-    "sharp" : "♯",
-    "aelig" : "æ",
-    "trisb" : "⧍",
-    "cwint" : "∱",
-    "nvrArr" : "⤃",
-    "TripleDot" : "⃛",
-    "rlhar" : "⇌",
-    "rarrpl" : "⥅",
-    "aring" : "å",
-    "succapprox" : "⪸",
-    "period" : ".",
-    "Yscr" : "𝒴",
-    "vopf" : "𝕧",
-    "breve" : "˘",
-    "Bumpeq" : "≎",
-    "LeftAngleBracket" : "⟨",
-    "boxDr" : "╓",
-    "rarrbfs" : "⤠",
-    "Re" : "ℜ",
-    "esdot" : "≐",
-    "Fopf" : "𝔽",
-    "lharu" : "↼",
-    "jcy" : "й",
-    "NotLeftTriangle" : "⋪",
-    "gammad" : "ϝ",
-    "iprod" : "⨼",
-    "nvHarr" : "⤄",
-    "scedil" : "ş",
-    "boxvl" : "┤",
-    "Vbar" : "⫫",
-    "NotGreaterTilde" : "≵",
-    "nwnear" : "⤧",
-    "ncy" : "н",
-    "gamma" : "γ",
-    "TildeTilde" : "≈",
-    "varrho" : "ϱ",
-    "LeftTriangleEqual" : "⊴",
-    "tilde" : "˜",
-    "UpTee" : "⊥",
-    "escr" : "ℯ",
-    "varsubsetneq" : "⊊︀",
-    "nwArr" : "⇖",
-    "YIcy" : "Ї",
-    "heartsuit" : "♥",
-    "phi" : "φ",
-    "lat" : "⪫",
-    "Bcy" : "Б",
-    "Lambda" : "Λ",
-    "tint" : "∭",
-    "Ucy" : "У",
-    "gvertneqq" : "≩︀",
-    "ucirc" : "û",
-    "tosa" : "⤩",
-    "deg" : "°",
-    "subsim" : "⫇",
-    "Ecaron" : "Ě",
-    "Dcaron" : "Ď",
-    "vdash" : "⊢",
-    "not" : "¬",
-    "gsiml" : "⪐",
-    "yen" : "¥",
-    "nearrow" : "↗",
-    "NotReverseElement" : "∌",
-    "epsi" : "ε",
-    "lotimes" : "⨴",
-    "coprod" : "∐",
-    "iacute" : "í",
-    "nexist" : "∄",
-    "gsim" : "≳",
-    "permil" : "‰",
-    "upharpoonleft" : "↿",
-    "circlearrowright" : "↻",
-    "iscr" : "𝒾",
-    "Rsh" : "↱",
-    "rthree" : "⋌",
-    "maltese" : "✠",
-    "Zdot" : "Ż",
-    "mDDot" : "∺",
-    "amp" : "&",
-    "Itilde" : "Ĩ",
-    "ord" : "⩝",
-    "nu" : "ν",
-    "capcup" : "⩇",
-    "fpartint" : "⨍",
-    "rmoust" : "⎱",
-    "rfr" : "𝔯",
-    "midcir" : "⫰",
-    "udarr" : "⇅",
-    "hardcy" : "ъ",
-    "sacute" : "ś",
-    "hearts" : "♥",
-    "Iscr" : "ℐ",
-    "ltcir" : "⩹",
-    "doublebarwedge" : "⌆",
-    "oast" : "⊛",
-    "nrtri" : "⋫",
-    "lfisht" : "⥼",
-    "filig" : "ﬁ",
-    "ReverseEquilibrium" : "⇋",
-    "nshortparallel" : "∦",
-    "ltimes" : "⋉",
-    "imped" : "Ƶ",
-    "CirclePlus" : "⊕",
-    "leftharpoonup" : "↼",
-    "RightVector" : "⇀",
-    "angmsdab" : "⦩",
-    "mnplus" : "∓",
-    "Yfr" : "𝔜",
-    "robrk" : "⟧",
-    "NotTildeFullEqual" : "≇",
-    "gopf" : "𝕘",
-    "leftrightarrows" : "⇆",
-    "supE" : "⫆",
-    "boxVr" : "╟",
-    "ContourIntegral" : "∮",
-    "lobrk" : "⟦",
-    "bigvee" : "⋁",
-    "boxdL" : "╕",
-    "ShortLeftArrow" : "←",
-    "cuwed" : "⋏",
-    "NegativeVeryThinSpace" : "​",
-    "forall" : "∀",
-    "LeftUpVector" : "↿",
-    "angmsdah" : "⦯",
-    "Verbar" : "‖",
-    "integers" : "ℤ",
-    "vsupnE" : "⫌︀",
-    "eparsl" : "⧣",
-    "boxul" : "┘",
-    "searr" : "↘",
-    "NotNestedGreaterGreater" : "⪢̸",
-    "xfr" : "𝔵",
-    "tshcy" : "ћ",
-    "LessLess" : "⪡",
-    "mopf" : "𝕞",
-    "Dashv" : "⫤",
-    "ang" : "∠",
-    "supseteqq" : "⫆",
-    "smtes" : "⪬︀",
-    "sub" : "⊂",
-    "OElig" : "Œ",
-    "napprox" : "≉",
-    "frac35" : "⅗",
-    "boxvH" : "╪",
-    "pertenk" : "‱",
-    "ordf" : "ª",
-    "lcub" : "{",
-    "gla" : "⪥",
-    "boxVh" : "╫",
-    "iexcl" : "¡",
-    "divide" : "÷",
-    "subseteqq" : "⫅",
-    "Rarr" : "↠",
-    "mapstodown" : "↧",
-    "Int" : "∬",
-    "odsold" : "⦼",
-    "ffilig" : "ﬃ",
-    "lacute" : "ĺ",
-    "Ccedil" : "Ç",
-    "nhArr" : "⇎",
-    "frac45" : "⅘",
-    "leftthreetimes" : "⋋",
-    "rarrb" : "⇥",
-    "wedge" : "∧",
-    "ne" : "≠",
-    "lrcorner" : "⌟",
-    "angst" : "Å",
-    "blacktriangledown" : "▾",
-    "Jopf" : "𝕁",
-    "Scaron" : "Š",
-    "varnothing" : "∅",
-    "bnot" : "⌐",
-    "Eogon" : "Ę",
-    "succnsim" : "⋩",
-    "rfloor" : "⌋",
-    "lBarr" : "⤎",
-    "cirmid" : "⫯",
-    "lang" : "⟨",
-    "bscr" : "𝒷",
-    "ac" : "∾",
-    "rarrc" : "⤳",
-    "sstarf" : "⋆",
-    "Zopf" : "ℤ",
-    "RightTeeVector" : "⥛",
-    "zfr" : "𝔷",
-    "scirc" : "ŝ",
-    "sc" : "≻",
-    "smeparsl" : "⧤",
-    "bumpe" : "≏",
-    "lscr" : "𝓁",
-    "excl" : "!",
-    "HorizontalLine" : "─",
-    "ForAll" : "∀",
-    "varpropto" : "∝",
-    "prnE" : "⪵",
-    "boxDL" : "╗",
-    "squ" : "□",
-    "oint" : "∮",
-    "mldr" : "…",
-    "djcy" : "ђ",
-    "ddarr" : "⇊",
-    "frown" : "⌢",
-    "gtlPar" : "⦕",
-    "softcy" : "ь",
-    "lceil" : "⌈",
-    "DoubleRightArrow" : "⇒",
-    "orarr" : "↻",
-    "rarrw" : "↝",
-    "RightArrowLeftArrow" : "⇄",
-    "emptyv" : "∅",
-    "RightArrow" : "→",
-    "EqualTilde" : "≂",
-    "prsim" : "≾",
-    "nlArr" : "⇍",
-    "natural" : "♮",
-    "SHCHcy" : "Щ",
-    "supnE" : "⫌",
-    "squarf" : "▪",
-    "Lcy" : "Л",
-    "ldca" : "⤶",
-    "Gdot" : "Ġ",
-    "Aogon" : "Ą",
-    "supne" : "⊋",
-    "quest" : "?",
-    "questeq" : "≟",
-    "xodot" : "⨀",
-    "intlarhk" : "⨗",
-    "imacr" : "ī",
-    "DownTee" : "⊤",
-    "complement" : "∁",
-    "upsi" : "υ",
-    "bigcap" : "⋂",
-    "Cedilla" : "¸",
-    "vDash" : "⊨",
-    "Oslash" : "Ø",
-    "supseteq" : "⊇",
-    "leq" : "≤",
-    "GT" : ">",
-    "ReverseElement" : "∋",
-    "suphsol" : "⟉",
-    "Zeta" : "Ζ",
-    "boxUL" : "╝",
-    "ssmile" : "⌣",
-    "nrArr" : "⇏",
-    "simdot" : "⩪",
-    "ldquo" : "“",
-    "seArr" : "⇘",
-    "circledcirc" : "⊚",
-    "angzarr" : "⍼",
-    "Racute" : "Ŕ",
-    "checkmark" : "✓",
-    "Cscr" : "𝒞",
-    "Laplacetrf" : "ℒ",
-    "SucceedsTilde" : "≿",
-    "cfr" : "𝔠",
-    "andv" : "⩚",
-    "otilde" : "õ",
-    "Zcy" : "З",
-    "smile" : "⌣",
-    "kappav" : "ϰ",
-    "trie" : "≜",
-    "NotRightTriangleEqual" : "⋭",
-    "nexists" : "∄",
-    "nsucc" : "⊁",
-    "rnmid" : "⫮",
-    "Omega" : "Ω",
-    "bernou" : "ℬ",
-    "VerticalSeparator" : "❘",
-    "eqcolon" : "≕",
-    "mstpos" : "∾",
-    "tridot" : "◬",
-    "numsp" : " ",
-    "lne" : "⪇",
-    "rdquor" : "”",
-    "Precedes" : "≺",
-    "nisd" : "⋺",
-    "ctdot" : "⋯",
-    "eg" : "⪚",
-    "bumpE" : "⪮",
-    "Del" : "∇",
-    "intprod" : "⨼",
-    "angmsdag" : "⦮",
-    "topbot" : "⌶",
-    "LeftRightVector" : "⥎",
-    "UpArrowBar" : "⤒",
-    "rBarr" : "⤏",
-    "subseteq" : "⊆",
-    "Omicron" : "Ο",
-    "NotSucceedsSlantEqual" : "⋡",
-    "itilde" : "ĩ",
-    "Colone" : "⩴",
-    "ii" : "ⅈ",
-    "roang" : "⟭",
-    "nequiv" : "≢",
-    "nsubset" : "⊂⃒",
-    "odash" : "⊝",
-    "bigcup" : "⋃",
-    "lesdot" : "⩿",
-    "dotminus" : "∸",
-    "Element" : "∈",
-    "nsce" : "⪰̸",
-    "szlig" : "ß",
-    "mcy" : "м",
-    "longmapsto" : "⟼",
-    "subrarr" : "⥹",
-    "caps" : "∩︀",
-    "bowtie" : "⋈",
-    "Succeeds" : "≻",
-    "sdot" : "⋅",
-    "nharr" : "↮",
-    "bigtriangledown" : "▽",
-    "centerdot" : "·",
-    "uml" : "¨",
-    "sqsub" : "⊏",
-    "YUcy" : "Ю",
-    "simrarr" : "⥲",
-    "precneqq" : "⪵",
-    "RightTee" : "⊢",
-    "image" : "ℑ",
-    "LessTilde" : "≲",
-    "frac16" : "⅙",
-    "nopf" : "𝕟",
-    "Ntilde" : "Ñ",
-    "supmult" : "⫂",
-    "varepsilon" : "ϵ",
-    "DoubleLeftArrow" : "⇐",
-    "cir" : "○",
-    "HumpEqual" : "≏",
-    "bump" : "≎",
-    "SquareSuperset" : "⊐",
-    "MediumSpace" : " ",
-    "capcap" : "⩋",
-    "natur" : "♮",
-    "afr" : "𝔞",
-    "CupCap" : "≍",
-    "oacute" : "ó",
-    "Ocy" : "О",
-    "rightleftarrows" : "⇄",
-    "mu" : "μ",
-    "Eopf" : "𝔼",
-    "quot" : #"""#,
-    "nsim" : "≁",
-    "gnsim" : "⋧",
-    "FilledVerySmallSquare" : "▪",
-    "sqcap" : "⊓",
-    "looparrowright" : "↬",
-    "hscr" : "𝒽",
-    "vnsup" : "⊃⃒",
-    "lcy" : "л",
-    "ReverseUpEquilibrium" : "⥯",
-    "lowbar" : "_",
-    "Dscr" : "𝒟",
-    "NotExists" : "∄",
-    "Xfr" : "𝔛",
-    "af" : "⁡",
-    "Oopf" : "𝕆",
-    "ExponentialE" : "ⅇ",
-    "LessEqualGreater" : "⋚",
-    "Tcaron" : "Ť",
-    "smallsetminus" : "∖",
-    "NegativeThinSpace" : "​",
-    "curvearrowleft" : "↶",
-    "rationals" : "ℚ",
-    "ecaron" : "ě",
-    "ecy" : "э",
-    "lneq" : "⪇",
-    "gesl" : "⋛︀",
-    "NotSucceedsEqual" : "⪰̸",
-    "Updownarrow" : "⇕",
-    "rAarr" : "⇛",
-    "cire" : "≗",
-    "nvinfin" : "⧞",
-    "urcorner" : "⌝",
-    "nparsl" : "⫽⃥",
-    "phmmat" : "ℳ",
-    "pluscir" : "⨢",
-    "tdot" : "⃛",
-    "vscr" : "𝓋",
-    "euro" : "€",
-    "supsub" : "⫔",
-    "Hcirc" : "Ĥ",
-    "loarr" : "⇽",
-    "vBarv" : "⫩",
-    "tscr" : "𝓉",
-    "lagran" : "ℒ",
-    "vrtri" : "⊳",
-    "Tcedil" : "Ţ",
-    "Ascr" : "𝒜",
-    "angmsdaa" : "⦨",
-    "Fcy" : "Ф",
-    "DoubleDownArrow" : "⇓",
-    "ltcc" : "⪦",
-    "REG" : "®",
-    "zdot" : "ż",
-    "cirE" : "⧃",
-    "Vee" : "⋁",
-    "oror" : "⩖",
-    "cedil" : "¸",
-    "NestedGreaterGreater" : "≫",
-    "notinva" : "∉",
-    "radic" : "√",
-    "NotSquareSubsetEqual" : "⋢",
-    "Gscr" : "𝒢",
-    "block" : "█",
-    "DZcy" : "Џ",
-    "Auml" : "Ä",
-    "And" : "⩓",
-    "curlywedge" : "⋏",
-    "Theta" : "Θ",
-    "gE" : "≧",
-    "thicksim" : "∼",
-    "blacktriangleright" : "▸",
-    "approx" : "≈",
-    "Dopf" : "𝔻",
-    "forkv" : "⫙",
-    "gEl" : "⪌",
-    "lrm" : "‎",
-    "aopf" : "𝕒",
-    "biguplus" : "⨄",
-    "udblac" : "ű",
-    "square" : "□",
-    "ordm" : "º",
-    "toea" : "⤨",
-    "bfr" : "𝔟",
-    "rx" : "℞",
-    "gtcc" : "⪧",
-    "mp" : "∓",
-    "reg" : "®",
-    "xmap" : "⟼",
-    "Sfr" : "𝔖",
-    "middot" : "·",
-    "udhar" : "⥮",
-    "Dcy" : "Д",
-    "trpezium" : "⏢",
-    "topf" : "𝕥",
-    "lrhar" : "⇋",
-    "squf" : "▪",
-    "varkappa" : "ϰ",
-    "check" : "✓",
-    "lambda" : "λ",
-    "isinE" : "⋹",
-    "Topf" : "𝕋",
-    "LeftDownTeeVector" : "⥡",
-    "NewLine" : "\n",
-    "ccaps" : "⩍",
-    "fork" : "⋔",
-    "Mfr" : "𝔐",
-    "dopf" : "𝕕",
-    "nabla" : "∇",
-    "prE" : "⪳",
-    "rarrsim" : "⥴",
-    "uArr" : "⇑",
-    "nbsp" : " ",
-    "omicron" : "ο",
-    "Icy" : "И",
-    "Wopf" : "𝕎",
-    "sdote" : "⩦",
-    "longleftrightarrow" : "⟷",
-    "Iacute" : "Í",
-    "dot" : "˙",
-    "blacklozenge" : "⧫",
-    "notni" : "∌",
-    "zscr" : "𝓏",
-    "sup1" : "¹",
-    "larrhk" : "↩",
-    "hoarr" : "⇿",
-    "dstrok" : "đ",
-    "LeftArrow" : "←",
-    "aleph" : "ℵ",
-    "Conint" : "∯",
-    "nearhk" : "⤤",
-    "fallingdotseq" : "≒",
-    "cdot" : "ċ",
-    "luruhar" : "⥦",
-    "rightthreetimes" : "⋌",
-    "clubsuit" : "♣",
-    "LeftArrowRightArrow" : "⇆",
-    "nGtv" : "≫̸",
-    "LongRightArrow" : "⟶",
-    "Map" : "⤅",
-    "GreaterEqual" : "≥",
-    "demptyv" : "⦱",
-    "ImaginaryI" : "ⅈ",
-    "timesd" : "⨰",
-    "Gfr" : "𝔊",
-    "empty" : "∅",
-    "ll" : "≪",
-    "varsupsetneqq" : "⫌︀",
-    "gtquest" : "⩼",
-    "VDash" : "⊫",
-    "backepsilon" : "϶",
-    "tcedil" : "ţ",
-    "equivDD" : "⩸",
-    "ntgl" : "≹",
-    "ntriangleright" : "⋫",
-    "lbrkslu" : "⦍",
-    "ntrianglelefteq" : "⋬",
-    "rotimes" : "⨵",
-    "nhpar" : "⫲",
-    "thkap" : "≈",
-    "lbrksld" : "⦏",
-    "Therefore" : "∴",
-    "updownarrow" : "↕",
-    "minus" : "−",
-    "DoubleVerticalBar" : "∥",
-    "zopf" : "𝕫",
-    "fcy" : "ф",
-    "fopf" : "𝕗",
-    "nsubseteqq" : "⫅̸",
-    "lthree" : "⋋",
-    "laquo" : "«",
-    "Barwed" : "⌆",
-    "kfr" : "𝔨",
-    "Oscr" : "𝒪",
-    "bigstar" : "★",
-    "SquareUnion" : "⊔",
-    "lnapprox" : "⪉",
-    "bopf" : "𝕓",
-    "yucy" : "ю",
-    "CircleTimes" : "⊗",
-    "RoundImplies" : "⥰",
-    "mcomma" : "⨩",
-    "easter" : "⩮",
-    "frac56" : "⅚",
-    "scnE" : "⪶",
-    "Uring" : "Ů",
-    "congdot" : "⩭",
-    "wscr" : "𝓌",
-    "pfr" : "𝔭",
-    "lmoust" : "⎰",
-    "rsh" : "↱",
-    "nesim" : "≂̸",
-    "bkarow" : "⤍",
-    "sopf" : "𝕤",
-    "minusb" : "⊟",
-    "larrpl" : "⤹",
-    "swarrow" : "↙",
-    "iinfin" : "⧜",
-    "Icirc" : "Î",
-    "Hat" : "^",
-    "grave" : "`",
-    "rcedil" : "ŗ",
-    "nLtv" : "≪̸",
-    "Colon" : "∷",
-    "Yopf" : "𝕐",
-    "ap" : "≈",
-    "DownArrow" : "↓",
-    "isin" : "∈",
-    "ograve" : "ò",
-    "rsquo" : "’",
-    "rfisht" : "⥽",
-    "nsup" : "⊅",
-    "Lscr" : "ℒ",
-    "DoubleLongLeftRightArrow" : "⟺",
-    "lescc" : "⪨",
-    "searrow" : "↘",
-    "darr" : "↓",
-    "Pi" : "Π",
-    "bdquo" : "„",
-    "eDDot" : "⩷",
-    "boxV" : "║",
-    "prap" : "⪷",
-    "sime" : "≃",
-    "nless" : "≮",
-    "nsime" : "≄",
-    "spades" : "♠",
-    "male" : "♂",
-    "Ffr" : "𝔉",
-    "cirfnint" : "⨐",
-    "subsetneq" : "⊊",
-    "rceil" : "⌉",
-    "boxVL" : "╣",
-    "ngeqq" : "≧̸",
-    "div" : "÷",
-    "opar" : "⦷",
-    "LeftDownVectorBar" : "⥙",
-    "Iopf" : "𝕀",
-    "ClockwiseContourIntegral" : "∲",
-    "NotLess" : "≮",
-    "elinters" : "⏧",
-    "precnapprox" : "⪹",
-    "epsilon" : "ε",
-    "dash" : "‐",
-    "oS" : "Ⓢ",
-    "vnsub" : "⊂⃒",
-    "Ouml" : "Ö",
-    "nbumpe" : "≏̸",
-    "nGg" : "⋙̸",
-    "zcaron" : "ž",
-    "eacute" : "é",
-    "GreaterLess" : "≷",
-    "DiacriticalAcute" : "´",
-    "Iota" : "Ι",
-    "supsetneq" : "⊋",
-    "yicy" : "ї",
-    "longrightarrow" : "⟶",
-    "UnderBar" : "_",
-    "ugrave" : "ù",
-    "Poincareplane" : "ℌ",
-    "tstrok" : "ŧ",
-    "rcub" : "}",
-    "boxdR" : "╒",
-    "LJcy" : "Љ",
-    "lharul" : "⥪",
-    "npreceq" : "⪯̸",
-    "Jscr" : "𝒥",
-    "Ll" : "⋘",
-    "disin" : "⋲",
-    "ogon" : "˛",
-    "supsetneqq" : "⫌",
-    "nearr" : "↗",
-    "uHar" : "⥣",
-    "hamilt" : "ℋ",
-    "telrec" : "⌕",
-    "LessGreater" : "≶",
-    "oplus" : "⊕",
-    "frac25" : "⅖",
-    "gjcy" : "ѓ",
-    "infintie" : "⧝",
-    "ngt" : "≯",
-    "LeftFloor" : "⌊",
-    "Kcy" : "К",
-    "MinusPlus" : "∓",
-    "Lcedil" : "Ļ",
-    "nsupE" : "⫆̸",
-    "veeeq" : "≚",
-    "Nacute" : "Ń",
-    "drbkarow" : "⤐",
-    "rarr" : "→",
-    "hairsp" : " ",
-    "cuvee" : "⋎",
-    "acy" : "а",
-    "cylcty" : "⌭",
-    "cwconint" : "∲",
-    "pre" : "⪯",
-    "angmsdae" : "⦬",
-    "pluse" : "⩲",
-    "ngeq" : "≱",
-    "GreaterFullEqual" : "≧",
-    "Afr" : "𝔄",
-    "xdtri" : "▽",
-    "NotNestedLessLess" : "⪡̸",
-    "ltdot" : "⋖",
-    "Ncy" : "Н",
-    "gfr" : "𝔤",
-    "LeftDoubleBracket" : "⟦",
-    "bNot" : "⫭",
-    "sqsupe" : "⊒",
-    "lesseqqgtr" : "⪋",
-    "supdot" : "⪾",
-    "expectation" : "ℰ",
-    "hyphen" : "‐",
-    "equest" : "≟",
-    "bull" : "•",
-    "varpi" : "ϖ",
-    "ee" : "ⅇ",
-    "Tcy" : "Т",
-    "boxhd" : "┬",
-    "blk14" : "░",
-    "laemptyv" : "⦴",
-    "OverBar" : "‾",
-    "nleftrightarrow" : "↮",
-    "loz" : "◊",
-    "nrightarrow" : "↛",
-    "profsurf" : "⌓",
-    "sup3" : "³",
-    "Nscr" : "𝒩",
-    "ZHcy" : "Ж",
-    "cups" : "∪︀",
-    "gt" : ">",
-    "ni" : "∋",
-    "epar" : "⋕",
-    "swArr" : "⇙",
-    "khcy" : "х",
-    "angle" : "∠",
-    "DDotrahd" : "⤑",
-    "operp" : "⦹",
-    "lrarr" : "⇆",
-    "eplus" : "⩱",
-    "Prime" : "″",
-    "llcorner" : "⌞",
-    "LT" : "<",
-    "Nfr" : "𝔑",
-    "ltrie" : "⊴",
-    "emsp13" : " ",
-    "Chi" : "Χ",
-    "lsimg" : "⪏",
-    "DownLeftVector" : "↽",
-    "uparrow" : "↑",
-    "Union" : "⋃",
-    "bsolb" : "⧅",
-    "IEcy" : "Е",
-    "blacktriangleleft" : "◂",
-    "Dfr" : "𝔇",
-    "lessapprox" : "⪅",
-    "gtcir" : "⩺",
-    "xrarr" : "⟶",
-    "NotSubset" : "⊂⃒",
-    "minusdu" : "⨪",
-    "Rightarrow" : "⇒",
-    "lsquor" : "‚",
-    "andslope" : "⩘",
-    "hArr" : "⇔",
-    "lbbrk" : "❲",
-    "olarr" : "↺",
-    "larrb" : "⇤",
-    "nscr" : "𝓃",
-    "copf" : "𝕔",
-    "profline" : "⌒",
-    "vltri" : "⊲",
-    "Zscr" : "𝒵",
-    "LongLeftArrow" : "⟵",
-    "glj" : "⪤",
-    "Tilde" : "∼",
-    "otimesas" : "⨶",
-    "Lang" : "⟪",
-    "boxhu" : "┴",
-    "Rcaron" : "Ř",
-    "straightepsilon" : "ϵ",
-    "nvrtrie" : "⊵⃒",
-    "bsolhsub" : "⟈",
-    "Ropf" : "ℝ",
-    "NotLessLess" : "≪̸",
-    "Jukcy" : "Є",
-    "lesg" : "⋚︀",
-    "uopf" : "𝕦",
-    "notinE" : "⋹̸",
-    "tcaron" : "ť",
-    "triangleq" : "≜",
-    "oopf" : "𝕠",
-    "thetav" : "ϑ",
-    "complexes" : "ℂ",
-    "orslope" : "⩗",
-    "nldr" : "‥",
-    "NotPrecedesEqual" : "⪯̸",
-    "CircleDot" : "⊙",
-    "downdownarrows" : "⇊",
-    "Vscr" : "𝒱",
-    "nGt" : "≫⃒",
-    "KHcy" : "Х",
-    "npar" : "∦",
-    "rarrlp" : "↬",
-    "Uogon" : "Ų",
-    "efDot" : "≒",
-    "quaternions" : "ℍ",
-    "bsol" : #"\"#,
-    "icy" : "и",
-    "Product" : "∏",
-    "ncaron" : "ň",
-    "Vdashl" : "⫦",
-    "leqslant" : "⩽",
-    "boxUr" : "╙",
-    "larrtl" : "↢",
-    "topfork" : "⫚",
-    "DoubleLongRightArrow" : "⟹",
-    "bigcirc" : "◯",
-    "erDot" : "≓",
-    "sol" : "/",
-    "and" : "∧",
-    "urtri" : "◹",
-    "lstrok" : "ł",
-    "xlarr" : "⟵",
-    "prop" : "∝",
-    "npr" : "⊀",
-    "odiv" : "⨸",
-    "NegativeMediumSpace" : "​",
-    "backcong" : "≌",
-    "Aopf" : "𝔸",
-    "nap" : "≉",
-    "delta" : "δ",
-    "hslash" : "ℏ",
-    "frac78" : "⅞",
-    "sqsupseteq" : "⊒",
-    "rbarr" : "⤍",
-    "straightphi" : "ϕ",
-    "ThinSpace" : " ",
-    "circeq" : "≗",
-    "LeftRightArrow" : "↔",
-    "Umacr" : "Ū",
-    "odblac" : "ő",
-    "ge" : "≥",
-    "sum" : "∑",
-    "lsh" : "↰",
-    "boxvL" : "╡",
-    "NotCongruent" : "≢",
-    "csub" : "⫏",
-    "commat" : "@",
-    "apos" : "'",
-    "eng" : "ŋ",
-    "subE" : "⫅",
-    "barwedge" : "⌅",
-    "raemptyv" : "⦳",
-    "ddotseq" : "⩷",
-    "eqvparsl" : "⧥",
-    "sccue" : "≽",
-    "lbrace" : "{",
-    "sect" : "§",
-    "gesdotol" : "⪄",
-    "swarhk" : "⤦",
-    "boxHd" : "╤",
-    "capbrcup" : "⩉",
-    "blk34" : "▓",
-    "kcy" : "к",
-    "boxplus" : "⊞",
-    "utri" : "▵",
-    "Efr" : "𝔈",
-    "subsub" : "⫕",
-    "Pscr" : "𝒫",
-    "SmallCircle" : "∘",
-    "boxDR" : "╔",
-    "lopf" : "𝕝",
-    "lsime" : "⪍",
-    "varsubsetneqq" : "⫋︀",
-    "DownRightTeeVector" : "⥟",
-    "sbquo" : "‚",
-    "DiacriticalTilde" : "˜",
-    "shortparallel" : "∥",
-    "Uarrocir" : "⥉",
-    "rArr" : "⇒",
-    "spar" : "∥",
-    "barwed" : "⌅",
-    "theta" : "θ",
-    "loplus" : "⨭",
-    "GJcy" : "Ѓ",
-    "KJcy" : "Ќ",
-    "Ifr" : "ℑ",
-    "Pr" : "⪻",
-    "nis" : "⋼",
-    "bepsi" : "϶",
-    "xoplus" : "⨁",
-    "RightUpVectorBar" : "⥔",
-    "fltns" : "▱",
-    "trade" : "™",
-    "omid" : "⦶",
-    "rsquor" : "’",
-    "CapitalDifferentialD" : "ⅅ",
-    "wp" : "℘",
-    "NotLessEqual" : "≰",
-    "cudarrl" : "⤸",
-    "rharu" : "⇀",
-    "eDot" : "≑",
-    "swarr" : "↙",
-    "gel" : "⋛",
-    "therefore" : "∴",
-    "simeq" : "≃",
-    "ltrPar" : "⦖",
-    "xscr" : "𝓍",
-    "Cdot" : "Ċ",
-    "NotSquareSupersetEqual" : "⋣",
-    "angmsdaf" : "⦭",
-    "Dstrok" : "Đ",
-    "measuredangle" : "∡",
-    "dblac" : "˝",
-    "rarrtl" : "↣",
-    "Upsilon" : "Υ",
-    "eth" : "ð",
-    "Ubrcy" : "Ў",
-    "doteqdot" : "≑",
-    "Breve" : "˘",
-    "frac58" : "⅝",
-    "phone" : "☎",
-    "mho" : "℧",
-    "uharr" : "↾",
-    "gescc" : "⪩",
-    "nedot" : "≐̸",
-    "nltri" : "⋪",
-    "frac18" : "⅛",
-    "hopf" : "𝕙",
-    "lt" : "<",
-    "aacute" : "á",
-    "sqsup" : "⊐",
-    "nsupseteqq" : "⫆̸",
-    "wcirc" : "ŵ",
-    "ccirc" : "ĉ",
-    "isindot" : "⋵",
-    "cup" : "∪",
-    "chi" : "χ",
-    "Scirc" : "Ŝ",
-    "Bopf" : "𝔹",
-    "smte" : "⪬",
-    "xutri" : "△",
-    "hstrok" : "ħ",
-    "gsime" : "⪎",
-    "because" : "∵",
-    "CounterClockwiseContourIntegral" : "∳",
-    "Alpha" : "Α",
-    "hkswarow" : "⤦",
-    "lbarr" : "⤌",
-    "nsc" : "⊁",
-    "Copf" : "ℂ",
-    "Popf" : "ℙ",
-    "vzigzag" : "⦚",
-    "npart" : "∂̸",
-    "lates" : "⪭︀",
-    "Vvdash" : "⊪",
-    "Aring" : "Å",
-    "downarrow" : "↓",
-    "xcup" : "⋃",
-    "lltri" : "◺",
-    "DiacriticalDoubleAcute" : "˝",
-    "Im" : "ℑ",
-    "scap" : "⪸",
-    "copysr" : "℗",
-    "ldquor" : "„",
-    "apacir" : "⩯",
-    "gtrless" : "≷",
-    "SucceedsSlantEqual" : "≽",
-    "thorn" : "þ",
-    "ufisht" : "⥾",
-    "csube" : "⫑",
-    "ApplyFunction" : "⁡",
-    "coloneq" : "≔",
-    "Ofr" : "𝔒",
-    "RightDownTeeVector" : "⥝",
-    "YAcy" : "Я",
-    "SucceedsEqual" : "⪰",
-    "napos" : "ŉ",
-    "colon" : ":",
-    "circledR" : "®",
-    "daleth" : "ℸ",
-    "UpEquilibrium" : "⥮",
-    "wreath" : "≀",
-    "NotTildeTilde" : "≉",
-    "jsercy" : "ј",
-    "lowast" : "∗",
-    "Lopf" : "𝕃",
-    "plusdo" : "∔",
-    "iogon" : "į",
-    "Tfr" : "𝔗",
-    "hybull" : "⁃",
-    "bigotimes" : "⨂",
-    "NotGreaterGreater" : "≫̸",
-    "npolint" : "⨔",
-    "Intersection" : "⋂",
-    "ubrcy" : "ў",
-    "Equal" : "⩵",
-    "nsqsupe" : "⋣",
-    "Exists" : "∃",
-    "lparlt" : "⦓",
-    "Iogon" : "Į",
-    "female" : "♀",
-    "Rrightarrow" : "⇛",
-    "conint" : "∮",
-    "dharr" : "⇂",
-    "dsol" : "⧶",
-    "lhblk" : "▄",
-    "rppolint" : "⨒",
-    "bigwedge" : "⋀",
-    "zacute" : "ź",
-    "nshortmid" : "∤",
-    "lbrke" : "⦋",
-    "LeftTriangleBar" : "⧏",
-    "numero" : "№",
-    "nvDash" : "⊭",
-    "ast" : "*",
-    "Abreve" : "Ă",
-    "VerticalTilde" : "≀",
-    "DiacriticalDot" : "˙",
-    "RightArrowBar" : "⇥",
-    "ntilde" : "ñ",
-    "timesbar" : "⨱",
-    "subplus" : "⪿",
-    "between" : "≬",
-    "NotCupCap" : "≭",
-    "ofr" : "𝔬",
-    "notinvc" : "⋶",
-    "pscr" : "𝓅",
-    "rdldhar" : "⥩",
-    "ell" : "ℓ",
-    "pr" : "≺",
-    "wedgeq" : "≙",
-    "plusb" : "⊞",
-    "glE" : "⪒",
-    "napid" : "≋̸",
-    "Equilibrium" : "⇌",
-    "nrarrw" : "↝̸",
-    "varr" : "↕",
-    "quatint" : "⨖",
-    "rscr" : "𝓇",
-    "rtriltri" : "⧎",
-    "dlcorn" : "⌞",
-    "orderof" : "ℴ",
-    "popf" : "𝕡",
-    "InvisibleComma" : "⁣",
-    "NotElement" : "∉",
-    "EmptyVerySmallSquare" : "▫",
-    "solb" : "⧄",
-    "Ecirc" : "Ê",
-    "sqsube" : "⊑",
-    "egs" : "⪖",
-    "ncap" : "⩃",
-    "lmoustache" : "⎰",
-    "NotTilde" : "≁",
-    "eqslantless" : "⪕",
-    "ENG" : "Ŋ",
-    "nsimeq" : "≄",
-    "rarrap" : "⥵",
-    "agrave" : "à",
-    "hbar" : "ℏ",
-    "lnE" : "≨",
-    "dagger" : "†",
-    "nfr" : "𝔫",
-    "lessgtr" : "≶",
-    "frac14" : "¼",
-    "kappa" : "κ",
-    "nsupset" : "⊃⃒",
-    "lesges" : "⪓",
-    "ultri" : "◸",
-    "frac15" : "⅕",
-    "wr" : "≀",
-    "NotSubsetEqual" : "⊈",
-    "dzigrarr" : "⟿",
-    "Proportion" : "∷",
-    "wfr" : "𝔴",
-    "lfloor" : "⌊",
-    "Nu" : "Ν",
-    "becaus" : "∵",
-    "gap" : "⪆",
-    "ETH" : "Ð",
-    "atilde" : "ã",
-    "Leftrightarrow" : "⇔",
-    "gacute" : "ǵ",
-    "int" : "∫",
-    "nRightarrow" : "⇏",
-    "lnap" : "⪉",
-    "uacute" : "ú",
-    "frac23" : "⅔",
-    "Xscr" : "𝒳",
-    "supsup" : "⫖",
-    "times" : "×",
-    "euml" : "ë",
-    "larrbfs" : "⤟",
-    "loang" : "⟬",
-    "clubs" : "♣",
-    "SHcy" : "Ш",
-    "CenterDot" : "·",
-    "par" : "∥",
-    "xharr" : "⟷",
-    "tau" : "τ",
-    "shcy" : "ш",
-    "supdsub" : "⫘",
-    "boxur" : "└",
-    "triangleright" : "▹",
-    "cscr" : "𝒸",
-    "iopf" : "𝕚",
-    "Hstrok" : "Ħ",
-    "psi" : "ψ",
-]
+// Parsed from a single raw StaticString via UTF-8 byte scanning to avoid slow type-checking of a 2,125-entry dictionary literal.
+let entiries: [String: String] = {
+    let raw: StaticString = #"""
+gne=⪈
+zeetrf=ℨ
+otimes=⊗
+ocir=⊚
+rightharpoonup=⇀
+star=☆
+bottom=⊥
+SquareSupersetEqual=⊒
+bsemi=⁏
+midast=*
+IJlig=Ĳ
+angrtvbd=⦝
+Lstrok=Ł
+notniva=∌
+csup=⫐
+diams=♦
+Downarrow=⇓
+Wedge=⋀
+Zfr=ℨ
+NotLeftTriangleEqual=⋬
+lbrack=[
+circleddash=⊝
+rightarrow=→
+nVDash=⊯
+bigodot=⨀
+LeftDownVector=⇃
+roarr=⇾
+leftrightsquigarrow=↭
+ssetmn=∖
+piv=ϖ
+plustwo=⨧
+llarr=⇇
+bemptyv=⦰
+Sacute=Ś
+Cap=⋒
+duhar=⥯
+xcap=⋂
+TildeFullEqual=≅
+cirscir=⧂
+InvisibleTimes=⁢
+boxv=│
+gimel=ℷ
+frac12=½
+lrhard=⥭
+NotGreaterSlantEqual=⩾̸
+cupor=⩅
+Fouriertrf=ℱ
+prnsim=⋨
+sup=⊃
+abreve=ă
+vfr=𝔳
+iiint=∭
+Psi=Ψ
+yfr=𝔶
+mdash=—
+iiiint=⨌
+olcir=⦾
+rHar=⥤
+cupbrcap=⩈
+gbreve=ğ
+mumap=⊸
+subset=⊂
+lpar=(
+ogt=⧁
+raquo=»
+eta=η
+swnwar=⤪
+vcy=в
+vBar=⫨
+uuarr=⇈
+puncsp= 
+VeryThinSpace= 
+UpperRightArrow=↗
+leftrightarrow=↔
+shchcy=щ
+wopf=𝕨
+ffr=𝔣
+Amacr=Ā
+orv=⩛
+dlcrop=⌍
+leftharpoondown=↽
+rbrkslu=⦐
+realpart=ℜ
+nsub=⊄
+iecy=е
+ubreve=ŭ
+UnderBrace=⏟
+sce=⪰
+ngsim=≵
+nlsim=≴
+ggg=⋙
+ifr=𝔦
+thetasym=ϑ
+neArr=⇗
+mapstoup=↥
+succcurlyeq=≽
+Qopf=ℚ
+boxuL=╛
+leftleftarrows=⇇
+supplus=⫀
+vangrt=⦜
+lesdoto=⪁
+uarr=↑
+dtri=▿
+OverParenthesis=⏜
+emptyset=∅
+smt=⪪
+top=⊤
+Mellintrf=ℳ
+vprop=∝
+nwarrow=↖
+fnof=ƒ
+fflig=ﬀ
+Tscr=𝒯
+downharpoonright=⇂
+ulcorn=⌜
+rbrack=]
+nleqslant=⩽̸
+Vert=‖
+Supset=⋑
+eqcirc=≖
+NotSucceedsTilde=≿̸
+propto=∝
+Ycirc=Ŷ
+Emacr=Ē
+setminus=∖
+it=⁢
+egrave=è
+Vdash=⊩
+nleq=≰
+mid=∣
+ic=⁣
+Tab=    
+HARDcy=Ъ
+PrecedesEqual=⪯
+subsup=⫓
+RightUpTeeVector=⥜
+twoheadleftarrow=↞
+ring=˚
+Larr=↞
+dtdot=⋱
+CircleMinus=⊖
+sfrown=⌢
+Mu=Μ
+acute=´
+Imacr=Ī
+spadesuit=♠
+bcy=б
+roplus=⨮
+exponentiale=ⅇ
+Dagger=‡
+Lleftarrow=⇚
+vee=∨
+ohm=Ω
+edot=ė
+rho=ρ
+PlusMinus=±
+tscy=ц
+NotEqualTilde=≂̸
+jopf=𝕛
+bsim=∽
+lArr=⇐
+triangleleft=◃
+gdot=ġ
+SupersetEqual=⊇
+NotHumpDownHump=≎̸
+notnivb=⋾
+plusdu=⨥
+NestedLessLess=≪
+mfr=𝔪
+blacksquare=▪
+curlyeqsucc=⋟
+incare=℅
+lvnE=≨︀
+fllig=ﬂ
+curarrm=⤼
+Barv=⫧
+npre=⪯̸
+Gcedil=Ģ
+Kfr=𝔎
+SquareSubset=⊏
+NotRightTriangle=⋫
+ngeqslant=⩾̸
+DoubleRightTee=⊨
+LeftTeeArrow=↤
+CHcy=Ч
+there4=∴
+num=#
+drcrop=⌌
+blacktriangle=▴
+lhard=↽
+UnderParenthesis=⏝
+Qfr=𝔔
+Lacute=Ĺ
+Fscr=ℱ
+cap=∩
+NonBreakingSpace= 
+Bernoullis=ℬ
+gvnE=≩︀
+twoheadrightarrow=↠
+Scy=С
+Aacute=Á
+eogon=ę
+suplarr=⥻
+nLt=≪⃒
+boxH=═
+Mscr=ℳ
+NotDoubleVerticalBar=∦
+multimap=⊸
+Ubreve=Ŭ
+ThickSpace=  
+ndash=–
+frasl=⁄
+acE=∾̳
+boxvr=├
+yopf=𝕪
+looparrowleft=↫
+crarr=↵
+ntlg=≸
+csupe=⫒
+jscr=𝒿
+nwarhk=⤣
+NotSucceeds=⊁
+barvee=⊽
+Not=⫬
+DownLeftTeeVector=⥞
+cudarrr=⤵
+nLeftrightarrow=⇎
+LeftUpTeeVector=⥠
+imagline=ℐ
+Cfr=ℭ
+UpTeeArrow=↥
+backsim=∽
+or=∨
+ycirc=ŷ
+dcaron=ď
+iuml=ï
+ljcy=љ
+prcue=≼
+LeftUpDownVector=⥑
+rightleftharpoons=⇌
+dbkarow=⤏
+rhard=⇁
+hookrightarrow=↪
+dzcy=џ
+Superset=⊃
+ncongdot=⩭̸
+lsqb=[
+angrt=∟
+nwarr=↖
+cent=¢
+GreaterGreater=⪢
+COPY=©
+ecir=≖
+nge=≱
+plussim=⨦
+parsim=⫳
+srarr=→
+Ycy=Ы
+infin=∞
+Because=∵
+xvee=⋁
+Phi=Φ
+supsim=⫈
+nleftarrow=↚
+RightCeiling=⌉
+ascr=𝒶
+frac34=¾
+nprcue=⋠
+Gammad=Ϝ
+rdca=⤷
+rangle=⟩
+nles=⩽̸
+suphsub=⫗
+Leftarrow=⇐
+thinsp= 
+simgE=⪠
+emsp14= 
+triplus=⨹
+vArr=⇕
+HilbertSpace=ℋ
+rbrksld=⦎
+Xi=Ξ
+vartriangleright=⊳
+boxdl=┐
+PrecedesTilde=≾
+rbbrk=❳
+les=⩽
+Uacute=Ú
+rtrif=▸
+boxuR=╘
+ldsh=↲
+Assign=≔
+horbar=―
+boxHD=╦
+SuchThat=∋
+apid=≋
+dotplus=∔
+rmoustache=⎱
+cularrp=⤽
+latail=⤙
+Lsh=↰
+NegativeThickSpace=​
+lozf=⧫
+nsubE=⫅̸
+geq=≥
+rcaron=ř
+real=ℜ
+nvsim=∼⃒
+DoubleLeftTee=⫤
+succeq=⪰
+cross=✗
+Square=□
+acd=∿
+diam=⋄
+angrtvb=⊾
+xcirc=◯
+boxVl=╢
+ofcir=⦿
+DownRightVector=⇁
+leftrightharpoons=⇋
+PrecedesSlantEqual=≼
+frac13=⅓
+simlE=⪟
+omacr=ō
+Yacute=Ý
+Star=⋆
+njcy=њ
+dharl=⇃
+sscr=𝓈
+RightUpDownVector=⥏
+Uscr=𝒰
+Cup=⋓
+Gcy=Г
+zcy=з
+gscr=ℊ
+yscr=𝓎
+omega=ω
+Eta=Η
+Oacute=Ó
+uwangle=⦧
+rang=⟩
+Vcy=В
+angmsdad=⦫
+lg=≶
+THORN=Þ
+ltrif=◂
+circlearrowleft=↺
+TSHcy=Ћ
+preccurlyeq=≼
+weierp=℘
+thickapprox=≈
+backprime=‵
+naturals=ℕ
+in=∈
+elsdot=⪗
+gtrsim=≳
+frac38=⅜
+Vfr=𝔙
+RBarr=⤐
+nvlArr=⤂
+rightharpoondown=⇁
+isinsv=⋳
+supedot=⫄
+UpDownArrow=↕
+ngE=≧̸
+upsilon=υ
+pi=π
+Uuml=Ü
+cupdot=⊍
+scpolint=⨓
+hcirc=ĥ
+NotGreater=≯
+bprime=‵
+Or=⩔
+RuleDelayed=⧴
+cuesc=⋟
+dfr=𝔡
+blk12=▒
+RightTriangleEqual=⊵
+circledast=⊛
+DownBreve=̑
+Iuml=Ï
+minusd=∸
+Otimes=⨷
+ldrdhar=⥧
+asymp=≈
+DotDot=⃜
+andand=⩕
+ntrianglerighteq=⋭
+jukcy=є
+ange=⦤
+Otilde=Õ
+nvle=≤⃒
+DoubleUpArrow=⇑
+eopf=𝕖
+ncong=≇
+lAtail=⤛
+macr=¯
+isins=⋴
+uhblk=▀
+Uarr=↟
+Sigma=Σ
+bigtriangleup=△
+dscy=ѕ
+Zcaron=Ž
+Ucirc=Û
+rlm=‏
+scy=с
+planck=ℏ
+zeta=ζ
+gnapprox=⪊
+GreaterTilde=≳
+nsmid=∤
+realine=ℛ
+Jcirc=Ĵ
+rpar=)
+FilledSmallSquare=◼
+HumpDownHump=≎
+GreaterSlantEqual=⩾
+sqcups=⊔︀
+DownLeftVectorBar=⥖
+smid=∣
+boxh=─
+ccedil=ç
+DoubleUpDownArrow=⇕
+Dot=¨
+intercal=⊺
+wedbar=⩟
+Beta=Β
+DownLeftRightVector=⥐
+RightVectorBar=⥓
+geqslant=⩾
+SquareIntersection=⊓
+curren=¤
+range=⦥
+yuml=ÿ
+rightrightarrows=⇉
+kopf=𝕜
+lrtri=⊿
+DScy=Ѕ
+reals=ℝ
+boxdr=┌
+umacr=ū
+LessSlantEqual=⩽
+gneq=⪈
+oline=‾
+ufr=𝔲
+Ncedil=Ņ
+Ufr=𝔘
+Cconint=∰
+ovbar=⌽
+comma=,
+sext=✶
+larrlp=↫
+Ccirc=Ĉ
+cupcup=⩊
+VerticalBar=∣
+racute=ŕ
+hercon=⊹
+alefsym=ℵ
+DJcy=Ђ
+ccupssm=⩐
+ccaron=č
+parallel=∥
+pcy=п
+Backslash=∖
+Lfr=𝔏
+NotLessGreater=≸
+malt=✠
+vartheta=ϑ
+xlArr=⟸
+sung=♪
+beth=ℶ
+dArr=⇓
+emacr=ē
+ShortDownArrow=↓
+ZeroWidthSpace=​
+Vopf=𝕍
+dd=ⅆ
+rect=▭
+langd=⦑
+ulcrop=⌏
+angsph=∢
+PartialD=∂
+Lt=≪
+sigmaf=ς
+isinv=∈
+Sscr=𝒮
+harrcir=⥈
+bne==⃥
+bigsqcup=⨆
+bigoplus=⨁
+NotEqual=≠
+nvltrie=⊴⃒
+nle=≰
+lessdot=⋖
+curarr=↷
+Sub=⋐
+Odblac=Ő
+Sup=⋑
+lopar=⦅
+notnivc=⋽
+scnsim=⋩
+Kappa=Κ
+nsubseteq=⊈
+precsim=≾
+Cacute=Ć
+IOcy=Ё
+bullet=•
+mapstoleft=↤
+sube=⊆
+UnionPlus=⊎
+acirc=â
+esim=≂
+plus=+
+NotGreaterLess=≹
+nlarr=↚
+tprime=‴
+langle=⟨
+notin=∉
+amalg=⨿
+xi=ξ
+qfr=𝔮
+awint=⨑
+RightDownVector=⇂
+gtreqless=⋛
+TildeEqual=≃
+dscr=𝒹
+lcaron=ľ
+doteq=≐
+Nopf=ℕ
+thksim=∼
+plankv=ℏ
+EmptySmallSquare=◻
+Hopf=ℍ
+rarrfs=⤞
+uharl=↿
+boxVR=╠
+gnap=⪊
+nspar=∦
+NotLessTilde=≴
+die=¨
+semi=;
+igrave=ì
+bnequiv=≡⃥
+Darr=↡
+sqcup=⊔
+egsdot=⪘
+geqq=≧
+Subset=⋐
+brvbar=¦
+LeftTee=⊣
+Delta=Δ
+NotLeftTriangleBar=⧏̸
+rtri=▹
+Hscr=ℋ
+order=ℴ
+nesear=⤨
+gesles=⪔
+verbar=|
+nrtrie=⋭
+QUOT="
+nprec=⊀
+ecolon=≕
+Lcaron=Ľ
+shy=­
+half=½
+Igrave=Ì
+boxVH=╬
+apE=⩰
+Bscr=ℬ
+succ=≻
+NotSupersetEqual=⊉
+boxvR=╞
+circledS=Ⓢ
+prnap=⪹
+RightFloor=⌋
+ltquest=⩻
+topcir=⫱
+gg=≫
+pound=£
+Diamond=⋄
+larrsim=⥳
+backsimeq=⋍
+boxvh=┼
+aogon=ą
+awconint=∳
+nges=⩾̸
+prec=≺
+late=⪭
+supe=⊇
+ulcorner=⌜
+ominus=⊖
+oelig=œ
+sqcaps=⊓︀
+scaron=š
+VerticalLine=|
+qopf=𝕢
+ratail=⤚
+Sum=∑
+oscr=ℴ
+Wscr=𝒲
+Implies=⇒
+Epsilon=Ε
+lesdotor=⪃
+sqsubset=⊏
+phiv=ϕ
+Ocirc=Ô
+gesdot=⪀
+hellip=…
+duarr=⇵
+UpArrow=↑
+gtrdot=⋗
+zwnj=‌
+lsquo=‘
+el=⪙
+NotPrecedesSlantEqual=⋠
+sfr=𝔰
+marker=▮
+fjlig=fj
+Longleftarrow=⟸
+jcirc=ĵ
+sup2=²
+slarr=←
+rbrke=⦌
+odot=⊙
+boxhU=╨
+uogon=ų
+kcedil=ķ
+supset=⊃
+Acirc=Â
+OverBrace=⏞
+nbump=≎̸
+lsim=≲
+diamond=⋄
+equiv=≡
+ycy=ы
+emsp= 
+tcy=т
+NotVerticalBar=∤
+Rho=Ρ
+dollar=$
+cemptyv=⦲
+rangd=⦒
+lEg=⪋
+Acy=А
+divideontimes=⋇
+fscr=𝒻
+subnE=⫋
+map=↦
+preceq=⪯
+digamma=ϝ
+Jcy=Й
+rsqb=]
+percnt=%
+ropf=𝕣
+osol=⊘
+xopf=𝕩
+napE=⩰̸
+Egrave=È
+plusacir=⨣
+boxUR=╚
+LeftArrowBar=⇤
+DownArrowUpArrow=⇵
+qint=⨌
+eqsim=≂
+homtht=∻
+Pfr=𝔓
+subsetneqq=⫋
+Uopf=𝕌
+RightUpVector=↾
+Integral=∫
+nmid=∤
+succneqq=⪶
+curvearrowright=↷
+perp=⊥
+ruluhar=⥨
+Mcy=М
+DoubleDot=¨
+RightDownVectorBar=⥕
+LeftCeiling=⌈
+Rang=⟫
+rdquo=”
+urcorn=⌝
+cupcap=⩆
+rlarr=⇄
+gesdoto=⪂
+ensp= 
+xwedge=⋀
+boxUl=╜
+uplus=⊎
+AElig=Æ
+harr=↔
+micro=µ
+LeftTeeVector=⥚
+ShortRightArrow=→
+part=∂
+nsucceq=⪰̸
+bot=⊥
+larr=←
+Scedil=Ş
+Hfr=ℌ
+DifferentialD=ⅆ
+Kscr=𝒦
+SOFTcy=Ь
+imath=ı
+cuepr=⋞
+smashp=⨳
+lurdshar=⥊
+Gbreve=Ğ
+ngtr=≯
+Longrightarrow=⟹
+alpha=α
+notinvb=⋷
+boxbox=⧉
+bumpeq=≏
+rbrace=}
+parsl=⫽
+Esim=⩳
+hookleftarrow=↩
+sqsubseteq=⊑
+iukcy=і
+Gt=≫
+sdotb=⊡
+nacute=ń
+lE=≦
+boxHU=╩
+NotPrecedes=⊀
+subdot=⪽
+boxHu=╧
+para=¶
+yacute=ý
+Wcirc=Ŵ
+precnsim=⋨
+dcy=д
+solbar=⌿
+UnderBracket=⎵
+gtrarr=⥸
+LowerRightArrow=↘
+RightTriangleBar=⧐
+rightarrowtail=↣
+lneqq=≨
+triminus=⨺
+yacy=я
+inodot=ı
+xrArr=⟹
+Gcirc=Ĝ
+curlyeqprec=⋞
+ffllig=ﬄ
+lcedil=ļ
+NotRightTriangleBar=⧐̸
+scnap=⪺
+angmsd=∡
+prod=∏
+intcal=⊺
+RightDoubleBracket=⟧
+vsupne=⊋︀
+capdot=⩀
+Idot=İ
+jfr=𝔧
+dwangle=⦦
+vsubne=⊊︀
+nvap=≍⃒
+Utilde=Ũ
+nLl=⋘̸
+capand=⩄
+Omacr=Ō
+gnE=≩
+Cayleys=ℭ
+DoubleLongLeftArrow=⟸
+CloseCurlyQuote=’
+nsccue=⋡
+bsime=⋍
+leftarrowtail=↢
+iquest=¿
+TScy=Ц
+le=≤
+Congruent=≡
+rightsquigarrow=↝
+ShortUpArrow=↑
+varsigma=ς
+sim=∼
+diamondsuit=♦
+oslash=ø
+Atilde=Ã
+lHar=⥢
+race=∽̱
+utrif=▴
+lesseqgtr=⋚
+ropar=⦆
+nVdash=⊮
+vartriangleleft=⊲
+rAtail=⤜
+Coproduct=∐
+DoubleContourIntegral=∯
+Kopf=𝕂
+asympeq=≍
+hfr=𝔥
+DownRightVectorBar=⥗
+equals==
+Ecy=Э
+bbrktbrk=⎶
+jmath=ȷ
+veebar=⊻
+Proportional=∝
+mscr=𝓂
+colone=≔
+circ=ˆ
+LeftVectorBar=⥒
+trianglerighteq=⊵
+rcy=р
+models=⊧
+Ugrave=Ù
+Yuml=Ÿ
+SubsetEqual=⊆
+Ccaron=Č
+angmsdac=⦪
+xsqcup=⨆
+LeftVector=↼
+nLeftarrow=⇍
+Rscr=ℛ
+ges=⩾
+scsim=≿
+uuml=ü
+imagpart=ℑ
+NoBreak=⁠
+starf=★
+Gg=⋙
+gtrapprox=⪆
+rrarr=⇉
+xotime=⨂
+Bfr=𝔅
+rhov=ϱ
+NJcy=Њ
+approxeq=≊
+blank=␣
+nltrie=⋬
+ratio=∶
+Rfr=ℜ
+LessFullEqual=≦
+ape=≊
+iff=⇔
+eqslantgtr=⪖
+subne=⊊
+DD=ⅅ
+gtreqqless=⪌
+NotHumpEqual=≏̸
+Gopf=𝔾
+nsupseteq=⊉
+ohbar=⦵
+OpenCurlyQuote=‘
+boxDl=╖
+nlE=≦̸
+primes=ℙ
+UpArrowDownArrow=⇅
+sqsupset=⊐
+LowerLeftArrow=↙
+Tau=Τ
+simg=⪞
+risingdotseq=≓
+sigma=σ
+ccups=⩌
+leftarrow=←
+lmidot=ŀ
+utilde=ũ
+flat=♭
+nrarr=↛
+imof=⊷
+UpperLeftArrow=↖
+rtimes=⋊
+plusmn=±
+lsaquo=‹
+olcross=⦻
+nvlt=<⃒
+icirc=î
+upsih=ϒ
+lgE=⪑
+RightTeeArrow=↦
+precapprox=⪷
+ouml=ö
+Sc=⪼
+uscr=𝓊
+ocy=о
+twixt=≬
+ijlig=ĳ
+timesb=⊠
+pm=±
+leg=⋚
+lvertneqq=≨︀
+harrw=↭
+boxhD=╥
+nlt=≮
+ncedil=ņ
+gl=≷
+NotGreaterFullEqual=≧̸
+mapsto=↦
+bcong=≌
+qprime=⁗
+lozenge=◊
+TRADE=™
+zhcy=ж
+downharpoonleft=⇃
+Rarrtl=⤖
+ocirc=ô
+strns=¯
+gneqq=≩
+Zacute=Ź
+rtrie=⊵
+curlyvee=⋎
+bbrk=⎵
+nvgt=>⃒
+LongLeftRightArrow=⟷
+zwj=‍
+vsubnE=⫋︀
+GreaterEqualLess=⋛
+tbrk=⎴
+niv=∋
+nparallel=∦
+CloseCurlyDoubleQuote=”
+leqq=≦
+triangle=▵
+seswar=⤩
+OpenCurlyDoubleQuote=“
+Ncaron=Ň
+upuparrows=⇈
+els=⪕
+dfisht=⥿
+triangledown=▿
+succsim=≿
+tritime=⨻
+Euml=Ë
+llhard=⥫
+Jsercy=Ј
+OverBracket=⎴
+RightAngleBracket=⟩
+upharpoonright=↾
+ltri=◃
+xhArr=⟺
+profalar=⌮
+nsube=⊈
+Kcedil=Ķ
+lesssim=≲
+amacr=ā
+utdot=⋰
+Uparrow=⇑
+dHar=⥥
+drcorn=⌟
+dtrif=▾
+Lmidot=Ŀ
+Rcy=Р
+compfn=∘
+epsiv=ϵ
+divonx=⋇
+pointint=⨕
+hksearow=⤥
+Qscr=𝒬
+ecirc=ê
+mlcp=⫛
+prurel=⊰
+copy=©
+rpargt=⦔
+olt=⧀
+iota=ι
+lap=⪅
+Longleftrightarrow=⟺
+notindot=⋵̸
+subedot=⫃
+zigrarr=⇝
+nsqsube=⋢
+SquareSubsetEqual=⊑
+varsupsetneq=⊋︀
+submult=⫁
+exist=∃
+urcrop=⌎
+cong=≅
+Wfr=𝔚
+target=⌖
+Xopf=𝕏
+setmn=∖
+Eacute=É
+kjcy=ќ
+succnapprox=⪺
+gcy=г
+RightTriangle=⊳
+gtdot=⋗
+nrarrc=⤳̸
+lnsim=⋦
+andd=⩜
+iocy=ё
+qscr=𝓆
+DiacriticalGrave=`
+LeftUpVectorBar=⥘
+Tstrok=Ŧ
+larrfs=⤝
+uring=ů
+NotTildeEqual=≄
+kscr=𝓀
+Udblac=Ű
+ntriangleleft=⋪
+Jfr=𝔍
+Pcy=П
+vellip=⋮
+caron=ˇ
+NotLessSlantEqual=⩽̸
+boxminus=⊟
+rharul=⥬
+cularr=↶
+iiota=℩
+Ograve=Ò
+Iukcy=І
+DownArrowBar=⤓
+trianglelefteq=⊴
+pitchfork=⋔
+origof=⊶
+kgreen=ĸ
+tfr=𝔱
+comp=∁
+xuplus=⨄
+DownTeeArrow=↧
+nleqq=≦̸
+ddagger=‡
+ldrushar=⥋
+lfr=𝔩
+longleftarrow=⟵
+siml=⪝
+NotSuperset=⊃⃒
+ncup=⩂
+rarrhk=↪
+boxtimes=⊠
+AMP=&
+NotGreaterEqual=≱
+DotEqual=≐
+sigmav=ς
+shortmid=∣
+NotSquareSubset=⊏̸
+dashv=⊣
+Escr=ℰ
+auml=ä
+rsaquo=›
+Edot=Ė
+Upsi=ϒ
+planckh=ℎ
+nsupe=⊉
+erarr=⥱
+efr=𝔢
+Agrave=À
+gcirc=ĝ
+nang=∠⃒
+Hacek=ˇ
+simplus=⨤
+Mopf=𝕄
+cacute=ć
+Sqrt=√
+DoubleLeftRightArrow=⇔
+chcy=ч
+caret=⁁
+nvge=≥⃒
+xnis=⋻
+NotSquareSuperset=⊐̸
+simne=≆
+Sopf=𝕊
+beta=β
+ltlarr=⥶
+searhk=⤥
+vert=|
+dotsquare=⊡
+Rcedil=Ŗ
+rdsh=↳
+ucy=у
+scE=⪴
+nvdash=⊬
+varphi=ϕ
+LeftTriangle=⊲
+prime=′
+Cross=⨯
+Gamma=Γ
+lAarr=⇚
+sharp=♯
+aelig=æ
+trisb=⧍
+cwint=∱
+nvrArr=⤃
+TripleDot=⃛
+rlhar=⇌
+rarrpl=⥅
+aring=å
+succapprox=⪸
+period=.
+Yscr=𝒴
+vopf=𝕧
+breve=˘
+Bumpeq=≎
+LeftAngleBracket=⟨
+boxDr=╓
+rarrbfs=⤠
+Re=ℜ
+esdot=≐
+Fopf=𝔽
+lharu=↼
+jcy=й
+NotLeftTriangle=⋪
+gammad=ϝ
+iprod=⨼
+nvHarr=⤄
+scedil=ş
+boxvl=┤
+Vbar=⫫
+NotGreaterTilde=≵
+nwnear=⤧
+ncy=н
+gamma=γ
+TildeTilde=≈
+varrho=ϱ
+LeftTriangleEqual=⊴
+tilde=˜
+UpTee=⊥
+escr=ℯ
+varsubsetneq=⊊︀
+nwArr=⇖
+YIcy=Ї
+heartsuit=♥
+phi=φ
+lat=⪫
+Bcy=Б
+Lambda=Λ
+tint=∭
+Ucy=У
+gvertneqq=≩︀
+ucirc=û
+tosa=⤩
+deg=°
+subsim=⫇
+Ecaron=Ě
+Dcaron=Ď
+vdash=⊢
+not=¬
+gsiml=⪐
+yen=¥
+nearrow=↗
+NotReverseElement=∌
+epsi=ε
+lotimes=⨴
+coprod=∐
+iacute=í
+nexist=∄
+gsim=≳
+permil=‰
+upharpoonleft=↿
+circlearrowright=↻
+iscr=𝒾
+Rsh=↱
+rthree=⋌
+maltese=✠
+Zdot=Ż
+mDDot=∺
+amp=&
+Itilde=Ĩ
+ord=⩝
+nu=ν
+capcup=⩇
+fpartint=⨍
+rmoust=⎱
+rfr=𝔯
+midcir=⫰
+udarr=⇅
+hardcy=ъ
+sacute=ś
+hearts=♥
+Iscr=ℐ
+ltcir=⩹
+doublebarwedge=⌆
+oast=⊛
+nrtri=⋫
+lfisht=⥼
+filig=ﬁ
+ReverseEquilibrium=⇋
+nshortparallel=∦
+ltimes=⋉
+imped=Ƶ
+CirclePlus=⊕
+leftharpoonup=↼
+RightVector=⇀
+angmsdab=⦩
+mnplus=∓
+Yfr=𝔜
+robrk=⟧
+NotTildeFullEqual=≇
+gopf=𝕘
+leftrightarrows=⇆
+supE=⫆
+boxVr=╟
+ContourIntegral=∮
+lobrk=⟦
+bigvee=⋁
+boxdL=╕
+ShortLeftArrow=←
+cuwed=⋏
+NegativeVeryThinSpace=​
+forall=∀
+LeftUpVector=↿
+angmsdah=⦯
+Verbar=‖
+integers=ℤ
+vsupnE=⫌︀
+eparsl=⧣
+boxul=┘
+searr=↘
+NotNestedGreaterGreater=⪢̸
+xfr=𝔵
+tshcy=ћ
+LessLess=⪡
+mopf=𝕞
+Dashv=⫤
+ang=∠
+supseteqq=⫆
+smtes=⪬︀
+sub=⊂
+OElig=Œ
+napprox=≉
+frac35=⅗
+boxvH=╪
+pertenk=‱
+ordf=ª
+lcub={
+gla=⪥
+boxVh=╫
+iexcl=¡
+divide=÷
+subseteqq=⫅
+Rarr=↠
+mapstodown=↧
+Int=∬
+odsold=⦼
+ffilig=ﬃ
+lacute=ĺ
+Ccedil=Ç
+nhArr=⇎
+frac45=⅘
+leftthreetimes=⋋
+rarrb=⇥
+wedge=∧
+ne=≠
+lrcorner=⌟
+angst=Å
+blacktriangledown=▾
+Jopf=𝕁
+Scaron=Š
+varnothing=∅
+bnot=⌐
+Eogon=Ę
+succnsim=⋩
+rfloor=⌋
+lBarr=⤎
+cirmid=⫯
+lang=⟨
+bscr=𝒷
+ac=∾
+rarrc=⤳
+sstarf=⋆
+Zopf=ℤ
+RightTeeVector=⥛
+zfr=𝔷
+scirc=ŝ
+sc=≻
+smeparsl=⧤
+bumpe=≏
+lscr=𝓁
+excl=!
+HorizontalLine=─
+ForAll=∀
+varpropto=∝
+prnE=⪵
+boxDL=╗
+squ=□
+oint=∮
+mldr=…
+djcy=ђ
+ddarr=⇊
+frown=⌢
+gtlPar=⦕
+softcy=ь
+lceil=⌈
+DoubleRightArrow=⇒
+orarr=↻
+rarrw=↝
+RightArrowLeftArrow=⇄
+emptyv=∅
+RightArrow=→
+EqualTilde=≂
+prsim=≾
+nlArr=⇍
+natural=♮
+SHCHcy=Щ
+supnE=⫌
+squarf=▪
+Lcy=Л
+ldca=⤶
+Gdot=Ġ
+Aogon=Ą
+supne=⊋
+quest=?
+questeq=≟
+xodot=⨀
+intlarhk=⨗
+imacr=ī
+DownTee=⊤
+complement=∁
+upsi=υ
+bigcap=⋂
+Cedilla=¸
+vDash=⊨
+Oslash=Ø
+supseteq=⊇
+leq=≤
+GT=>
+ReverseElement=∋
+suphsol=⟉
+Zeta=Ζ
+boxUL=╝
+ssmile=⌣
+nrArr=⇏
+simdot=⩪
+ldquo=“
+seArr=⇘
+circledcirc=⊚
+angzarr=⍼
+Racute=Ŕ
+checkmark=✓
+Cscr=𝒞
+Laplacetrf=ℒ
+SucceedsTilde=≿
+cfr=𝔠
+andv=⩚
+otilde=õ
+Zcy=З
+smile=⌣
+kappav=ϰ
+trie=≜
+NotRightTriangleEqual=⋭
+nexists=∄
+nsucc=⊁
+rnmid=⫮
+Omega=Ω
+bernou=ℬ
+VerticalSeparator=❘
+eqcolon=≕
+mstpos=∾
+tridot=◬
+numsp= 
+lne=⪇
+rdquor=”
+Precedes=≺
+nisd=⋺
+ctdot=⋯
+eg=⪚
+bumpE=⪮
+Del=∇
+intprod=⨼
+angmsdag=⦮
+topbot=⌶
+LeftRightVector=⥎
+UpArrowBar=⤒
+rBarr=⤏
+subseteq=⊆
+Omicron=Ο
+NotSucceedsSlantEqual=⋡
+itilde=ĩ
+Colone=⩴
+ii=ⅈ
+roang=⟭
+nequiv=≢
+nsubset=⊂⃒
+odash=⊝
+bigcup=⋃
+lesdot=⩿
+dotminus=∸
+Element=∈
+nsce=⪰̸
+szlig=ß
+mcy=м
+longmapsto=⟼
+subrarr=⥹
+caps=∩︀
+bowtie=⋈
+Succeeds=≻
+sdot=⋅
+nharr=↮
+bigtriangledown=▽
+centerdot=·
+uml=¨
+sqsub=⊏
+YUcy=Ю
+simrarr=⥲
+precneqq=⪵
+RightTee=⊢
+image=ℑ
+LessTilde=≲
+frac16=⅙
+nopf=𝕟
+Ntilde=Ñ
+supmult=⫂
+varepsilon=ϵ
+DoubleLeftArrow=⇐
+cir=○
+HumpEqual=≏
+bump=≎
+SquareSuperset=⊐
+MediumSpace= 
+capcap=⩋
+natur=♮
+afr=𝔞
+CupCap=≍
+oacute=ó
+Ocy=О
+rightleftarrows=⇄
+mu=μ
+Eopf=𝔼
+quot="
+nsim=≁
+gnsim=⋧
+FilledVerySmallSquare=▪
+sqcap=⊓
+looparrowright=↬
+hscr=𝒽
+vnsup=⊃⃒
+lcy=л
+ReverseUpEquilibrium=⥯
+lowbar=_
+Dscr=𝒟
+NotExists=∄
+Xfr=𝔛
+af=⁡
+Oopf=𝕆
+ExponentialE=ⅇ
+LessEqualGreater=⋚
+Tcaron=Ť
+smallsetminus=∖
+NegativeThinSpace=​
+curvearrowleft=↶
+rationals=ℚ
+ecaron=ě
+ecy=э
+lneq=⪇
+gesl=⋛︀
+NotSucceedsEqual=⪰̸
+Updownarrow=⇕
+rAarr=⇛
+cire=≗
+nvinfin=⧞
+urcorner=⌝
+nparsl=⫽⃥
+phmmat=ℳ
+pluscir=⨢
+tdot=⃛
+vscr=𝓋
+euro=€
+supsub=⫔
+Hcirc=Ĥ
+loarr=⇽
+vBarv=⫩
+tscr=𝓉
+lagran=ℒ
+vrtri=⊳
+Tcedil=Ţ
+Ascr=𝒜
+angmsdaa=⦨
+Fcy=Ф
+DoubleDownArrow=⇓
+ltcc=⪦
+REG=®
+zdot=ż
+cirE=⧃
+Vee=⋁
+oror=⩖
+cedil=¸
+NestedGreaterGreater=≫
+notinva=∉
+radic=√
+NotSquareSubsetEqual=⋢
+Gscr=𝒢
+block=█
+DZcy=Џ
+Auml=Ä
+And=⩓
+curlywedge=⋏
+Theta=Θ
+gE=≧
+thicksim=∼
+blacktriangleright=▸
+approx=≈
+Dopf=𝔻
+forkv=⫙
+gEl=⪌
+lrm=‎
+aopf=𝕒
+biguplus=⨄
+udblac=ű
+square=□
+ordm=º
+toea=⤨
+bfr=𝔟
+rx=℞
+gtcc=⪧
+mp=∓
+reg=®
+xmap=⟼
+Sfr=𝔖
+middot=·
+udhar=⥮
+Dcy=Д
+trpezium=⏢
+topf=𝕥
+lrhar=⇋
+squf=▪
+varkappa=ϰ
+check=✓
+lambda=λ
+isinE=⋹
+Topf=𝕋
+LeftDownTeeVector=⥡
+ccaps=⩍
+fork=⋔
+Mfr=𝔐
+dopf=𝕕
+nabla=∇
+prE=⪳
+rarrsim=⥴
+uArr=⇑
+nbsp= 
+omicron=ο
+Icy=И
+Wopf=𝕎
+sdote=⩦
+longleftrightarrow=⟷
+Iacute=Í
+dot=˙
+blacklozenge=⧫
+notni=∌
+zscr=𝓏
+sup1=¹
+larrhk=↩
+hoarr=⇿
+dstrok=đ
+LeftArrow=←
+aleph=ℵ
+Conint=∯
+nearhk=⤤
+fallingdotseq=≒
+cdot=ċ
+luruhar=⥦
+rightthreetimes=⋌
+clubsuit=♣
+LeftArrowRightArrow=⇆
+nGtv=≫̸
+LongRightArrow=⟶
+Map=⤅
+GreaterEqual=≥
+demptyv=⦱
+ImaginaryI=ⅈ
+timesd=⨰
+Gfr=𝔊
+empty=∅
+ll=≪
+varsupsetneqq=⫌︀
+gtquest=⩼
+VDash=⊫
+backepsilon=϶
+tcedil=ţ
+equivDD=⩸
+ntgl=≹
+ntriangleright=⋫
+lbrkslu=⦍
+ntrianglelefteq=⋬
+rotimes=⨵
+nhpar=⫲
+thkap=≈
+lbrksld=⦏
+Therefore=∴
+updownarrow=↕
+minus=−
+DoubleVerticalBar=∥
+zopf=𝕫
+fcy=ф
+fopf=𝕗
+nsubseteqq=⫅̸
+lthree=⋋
+laquo=«
+Barwed=⌆
+kfr=𝔨
+Oscr=𝒪
+bigstar=★
+SquareUnion=⊔
+lnapprox=⪉
+bopf=𝕓
+yucy=ю
+CircleTimes=⊗
+RoundImplies=⥰
+mcomma=⨩
+easter=⩮
+frac56=⅚
+scnE=⪶
+Uring=Ů
+congdot=⩭
+wscr=𝓌
+pfr=𝔭
+lmoust=⎰
+rsh=↱
+nesim=≂̸
+bkarow=⤍
+sopf=𝕤
+minusb=⊟
+larrpl=⤹
+swarrow=↙
+iinfin=⧜
+Icirc=Î
+Hat=^
+grave=`
+rcedil=ŗ
+nLtv=≪̸
+Colon=∷
+Yopf=𝕐
+ap=≈
+DownArrow=↓
+isin=∈
+ograve=ò
+rsquo=’
+rfisht=⥽
+nsup=⊅
+Lscr=ℒ
+DoubleLongLeftRightArrow=⟺
+lescc=⪨
+searrow=↘
+darr=↓
+Pi=Π
+bdquo=„
+eDDot=⩷
+boxV=║
+prap=⪷
+sime=≃
+nless=≮
+nsime=≄
+spades=♠
+male=♂
+Ffr=𝔉
+cirfnint=⨐
+subsetneq=⊊
+rceil=⌉
+boxVL=╣
+ngeqq=≧̸
+div=÷
+opar=⦷
+LeftDownVectorBar=⥙
+Iopf=𝕀
+ClockwiseContourIntegral=∲
+NotLess=≮
+elinters=⏧
+precnapprox=⪹
+epsilon=ε
+dash=‐
+oS=Ⓢ
+vnsub=⊂⃒
+Ouml=Ö
+nbumpe=≏̸
+nGg=⋙̸
+zcaron=ž
+eacute=é
+GreaterLess=≷
+DiacriticalAcute=´
+Iota=Ι
+supsetneq=⊋
+yicy=ї
+longrightarrow=⟶
+UnderBar=_
+ugrave=ù
+Poincareplane=ℌ
+tstrok=ŧ
+rcub=}
+boxdR=╒
+LJcy=Љ
+lharul=⥪
+npreceq=⪯̸
+Jscr=𝒥
+Ll=⋘
+disin=⋲
+ogon=˛
+supsetneqq=⫌
+nearr=↗
+uHar=⥣
+hamilt=ℋ
+telrec=⌕
+LessGreater=≶
+oplus=⊕
+frac25=⅖
+gjcy=ѓ
+infintie=⧝
+ngt=≯
+LeftFloor=⌊
+Kcy=К
+MinusPlus=∓
+Lcedil=Ļ
+nsupE=⫆̸
+veeeq=≚
+Nacute=Ń
+drbkarow=⤐
+rarr=→
+hairsp= 
+cuvee=⋎
+acy=а
+cylcty=⌭
+cwconint=∲
+pre=⪯
+angmsdae=⦬
+pluse=⩲
+ngeq=≱
+GreaterFullEqual=≧
+Afr=𝔄
+xdtri=▽
+NotNestedLessLess=⪡̸
+ltdot=⋖
+Ncy=Н
+gfr=𝔤
+LeftDoubleBracket=⟦
+bNot=⫭
+sqsupe=⊒
+lesseqqgtr=⪋
+supdot=⪾
+expectation=ℰ
+hyphen=‐
+equest=≟
+bull=•
+varpi=ϖ
+ee=ⅇ
+Tcy=Т
+boxhd=┬
+blk14=░
+laemptyv=⦴
+OverBar=‾
+nleftrightarrow=↮
+loz=◊
+nrightarrow=↛
+profsurf=⌓
+sup3=³
+Nscr=𝒩
+ZHcy=Ж
+cups=∪︀
+gt=>
+ni=∋
+epar=⋕
+swArr=⇙
+khcy=х
+angle=∠
+DDotrahd=⤑
+operp=⦹
+lrarr=⇆
+eplus=⩱
+Prime=″
+llcorner=⌞
+LT=<
+Nfr=𝔑
+ltrie=⊴
+emsp13= 
+Chi=Χ
+lsimg=⪏
+DownLeftVector=↽
+uparrow=↑
+Union=⋃
+bsolb=⧅
+IEcy=Е
+blacktriangleleft=◂
+Dfr=𝔇
+lessapprox=⪅
+gtcir=⩺
+xrarr=⟶
+NotSubset=⊂⃒
+minusdu=⨪
+Rightarrow=⇒
+lsquor=‚
+andslope=⩘
+hArr=⇔
+lbbrk=❲
+olarr=↺
+larrb=⇤
+nscr=𝓃
+copf=𝕔
+profline=⌒
+vltri=⊲
+Zscr=𝒵
+LongLeftArrow=⟵
+glj=⪤
+Tilde=∼
+otimesas=⨶
+Lang=⟪
+boxhu=┴
+Rcaron=Ř
+straightepsilon=ϵ
+nvrtrie=⊵⃒
+bsolhsub=⟈
+Ropf=ℝ
+NotLessLess=≪̸
+Jukcy=Є
+lesg=⋚︀
+uopf=𝕦
+notinE=⋹̸
+tcaron=ť
+triangleq=≜
+oopf=𝕠
+thetav=ϑ
+complexes=ℂ
+orslope=⩗
+nldr=‥
+NotPrecedesEqual=⪯̸
+CircleDot=⊙
+downdownarrows=⇊
+Vscr=𝒱
+nGt=≫⃒
+KHcy=Х
+npar=∦
+rarrlp=↬
+Uogon=Ų
+efDot=≒
+quaternions=ℍ
+bsol=\
+icy=и
+Product=∏
+ncaron=ň
+Vdashl=⫦
+leqslant=⩽
+boxUr=╙
+larrtl=↢
+topfork=⫚
+DoubleLongRightArrow=⟹
+bigcirc=◯
+erDot=≓
+sol=/
+and=∧
+urtri=◹
+lstrok=ł
+xlarr=⟵
+prop=∝
+npr=⊀
+odiv=⨸
+NegativeMediumSpace=​
+backcong=≌
+Aopf=𝔸
+nap=≉
+delta=δ
+hslash=ℏ
+frac78=⅞
+sqsupseteq=⊒
+rbarr=⤍
+straightphi=ϕ
+ThinSpace= 
+circeq=≗
+LeftRightArrow=↔
+Umacr=Ū
+odblac=ő
+ge=≥
+sum=∑
+lsh=↰
+boxvL=╡
+NotCongruent=≢
+csub=⫏
+commat=@
+apos='
+eng=ŋ
+subE=⫅
+barwedge=⌅
+raemptyv=⦳
+ddotseq=⩷
+eqvparsl=⧥
+sccue=≽
+lbrace={
+sect=§
+gesdotol=⪄
+swarhk=⤦
+boxHd=╤
+capbrcup=⩉
+blk34=▓
+kcy=к
+boxplus=⊞
+utri=▵
+Efr=𝔈
+subsub=⫕
+Pscr=𝒫
+SmallCircle=∘
+boxDR=╔
+lopf=𝕝
+lsime=⪍
+varsubsetneqq=⫋︀
+DownRightTeeVector=⥟
+sbquo=‚
+DiacriticalTilde=˜
+shortparallel=∥
+Uarrocir=⥉
+rArr=⇒
+spar=∥
+barwed=⌅
+theta=θ
+loplus=⨭
+GJcy=Ѓ
+KJcy=Ќ
+Ifr=ℑ
+Pr=⪻
+nis=⋼
+bepsi=϶
+xoplus=⨁
+RightUpVectorBar=⥔
+fltns=▱
+trade=™
+omid=⦶
+rsquor=’
+CapitalDifferentialD=ⅅ
+wp=℘
+NotLessEqual=≰
+cudarrl=⤸
+rharu=⇀
+eDot=≑
+swarr=↙
+gel=⋛
+therefore=∴
+simeq=≃
+ltrPar=⦖
+xscr=𝓍
+Cdot=Ċ
+NotSquareSupersetEqual=⋣
+angmsdaf=⦭
+Dstrok=Đ
+measuredangle=∡
+dblac=˝
+rarrtl=↣
+Upsilon=Υ
+eth=ð
+Ubrcy=Ў
+doteqdot=≑
+Breve=˘
+frac58=⅝
+phone=☎
+mho=℧
+uharr=↾
+gescc=⪩
+nedot=≐̸
+nltri=⋪
+frac18=⅛
+hopf=𝕙
+lt=<
+aacute=á
+sqsup=⊐
+nsupseteqq=⫆̸
+wcirc=ŵ
+ccirc=ĉ
+isindot=⋵
+cup=∪
+chi=χ
+Scirc=Ŝ
+Bopf=𝔹
+smte=⪬
+xutri=△
+hstrok=ħ
+gsime=⪎
+because=∵
+CounterClockwiseContourIntegral=∳
+Alpha=Α
+hkswarow=⤦
+lbarr=⤌
+nsc=⊁
+Copf=ℂ
+Popf=ℙ
+vzigzag=⦚
+npart=∂̸
+lates=⪭︀
+Vvdash=⊪
+Aring=Å
+downarrow=↓
+xcup=⋃
+lltri=◺
+DiacriticalDoubleAcute=˝
+Im=ℑ
+scap=⪸
+copysr=℗
+ldquor=„
+apacir=⩯
+gtrless=≷
+SucceedsSlantEqual=≽
+thorn=þ
+ufisht=⥾
+csube=⫑
+ApplyFunction=⁡
+coloneq=≔
+Ofr=𝔒
+RightDownTeeVector=⥝
+YAcy=Я
+SucceedsEqual=⪰
+napos=ŉ
+colon=:
+circledR=®
+daleth=ℸ
+UpEquilibrium=⥮
+wreath=≀
+NotTildeTilde=≉
+jsercy=ј
+lowast=∗
+Lopf=𝕃
+plusdo=∔
+iogon=į
+Tfr=𝔗
+hybull=⁃
+bigotimes=⨂
+NotGreaterGreater=≫̸
+npolint=⨔
+Intersection=⋂
+ubrcy=ў
+Equal=⩵
+nsqsupe=⋣
+Exists=∃
+lparlt=⦓
+Iogon=Į
+female=♀
+Rrightarrow=⇛
+conint=∮
+dharr=⇂
+dsol=⧶
+lhblk=▄
+rppolint=⨒
+bigwedge=⋀
+zacute=ź
+nshortmid=∤
+lbrke=⦋
+LeftTriangleBar=⧏
+numero=№
+nvDash=⊭
+ast=*
+Abreve=Ă
+VerticalTilde=≀
+DiacriticalDot=˙
+RightArrowBar=⇥
+ntilde=ñ
+timesbar=⨱
+subplus=⪿
+between=≬
+NotCupCap=≭
+ofr=𝔬
+notinvc=⋶
+pscr=𝓅
+rdldhar=⥩
+ell=ℓ
+pr=≺
+wedgeq=≙
+plusb=⊞
+glE=⪒
+napid=≋̸
+Equilibrium=⇌
+nrarrw=↝̸
+varr=↕
+quatint=⨖
+rscr=𝓇
+rtriltri=⧎
+dlcorn=⌞
+orderof=ℴ
+popf=𝕡
+InvisibleComma=⁣
+NotElement=∉
+EmptyVerySmallSquare=▫
+solb=⧄
+Ecirc=Ê
+sqsube=⊑
+egs=⪖
+ncap=⩃
+lmoustache=⎰
+NotTilde=≁
+eqslantless=⪕
+ENG=Ŋ
+nsimeq=≄
+rarrap=⥵
+agrave=à
+hbar=ℏ
+lnE=≨
+dagger=†
+nfr=𝔫
+lessgtr=≶
+frac14=¼
+kappa=κ
+nsupset=⊃⃒
+lesges=⪓
+ultri=◸
+frac15=⅕
+wr=≀
+NotSubsetEqual=⊈
+dzigrarr=⟿
+Proportion=∷
+wfr=𝔴
+lfloor=⌊
+Nu=Ν
+becaus=∵
+gap=⪆
+ETH=Ð
+atilde=ã
+Leftrightarrow=⇔
+gacute=ǵ
+int=∫
+nRightarrow=⇏
+lnap=⪉
+uacute=ú
+frac23=⅔
+Xscr=𝒳
+supsup=⫖
+times=×
+euml=ë
+larrbfs=⤟
+loang=⟬
+clubs=♣
+SHcy=Ш
+CenterDot=·
+par=∥
+xharr=⟷
+tau=τ
+shcy=ш
+supdsub=⫘
+boxur=└
+triangleright=▹
+cscr=𝒸
+iopf=𝕚
+Hstrok=Ħ
+psi=ψ
+"""#
+    var dict = parseHTMLEntities(raw, minimumCapacity: 2125)
+    // Added separately because "\n" (0x0A) collides with the line delimiter in `raw`.
+    dict["NewLine"] = "\n"
+    return dict
+}()
+
+func parseHTMLEntities(_ raw: StaticString, minimumCapacity: Int = 0) -> [String: String] {
+    var dict = [String: String](minimumCapacity: minimumCapacity)
+    raw.withUTF8Buffer { buffer in
+        var lineStart = 0
+        let count = buffer.count
+        while lineStart < count {
+            var separatorIndex = -1
+            var index = lineStart
+            while index < count {
+                let byte = buffer[index]
+                if byte == 0x0A { break }
+                if byte == 0x3D && separatorIndex == -1 { separatorIndex = index }
+                index += 1
+            }
+            let lineEnd = (index > lineStart && buffer[index - 1] == 0x0D) ? index - 1 : index
+            if separatorIndex > lineStart && separatorIndex + 1 < lineEnd {
+                let key = String(decoding: buffer[lineStart..<separatorIndex], as: UTF8.self)
+                let value = String(decoding: buffer[(separatorIndex + 1)..<lineEnd], as: UTF8.self)
+                dict[key] = value
+            }
+            lineStart = index + 1
+        }
+    }
+    return dict
+}

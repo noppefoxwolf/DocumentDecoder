@@ -63,13 +63,36 @@ struct DocumentDecoderTests {
     }
     
     @Test
-    func testEscaping() async throws {
+    func testEscaping() {
         let node = HTMLNode(type: .text)
         #expect(node.decodeHTMLEntities("&lt;") == "<")
         #expect(node.decodeHTMLEntities("&gt;") == ">")
         #expect(node.decodeHTMLEntities("&#39;") == "'")
+        #expect(node.decodeHTMLEntities("&quot;") == "\"")
+        #expect(node.decodeHTMLEntities("&QUOT;") == "\"")
+        #expect(node.decodeHTMLEntities("&bsol;") == "\\")
         #expect(node.decodeHTMLEntities("&NewLine;") == "\n")
+        // Boundary and multi-byte entries from the raw table
+        #expect(node.decodeHTMLEntities("&gne;") == "⪈")
+        #expect(node.decodeHTMLEntities("&psi;") == "ψ")
+        #expect(node.decodeHTMLEntities("&NotGreaterSlantEqual;") == "⩾̸")
+        #expect(node.decodeHTMLEntities("&vfr;") == "𝔳")
+        #expect(entiries.count == 2125)
+        #expect(node.decodeHTMLEntities("&equals;") == "=")
+        #expect(entiries.keys.allSatisfy { !$0.isEmpty })
+        #expect(entiries.values.allSatisfy { !$0.isEmpty })
     }
+
+    @Test
+    func testParseHTMLEntitiesEdgeCases() {
+        let parsed = parseHTMLEntities("a=1\r\n\n=missingKey\nmissingVal=\nnoSeparator\nequals==\nd=4")
+        #expect(parsed == [
+            "a": "1",
+            "equals": "=",
+            "d": "4",
+        ])
+    }
+
 
     // セルフクロージングタグとエスケープのテスト
     @Test func testSelfClosingTagsAndEscaping() async throws {
