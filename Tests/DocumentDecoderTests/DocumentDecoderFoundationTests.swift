@@ -304,8 +304,10 @@ struct DocumentDecoderFoundationTests {
         let linkURL = try #require(attributedString[range].link)
         #expect(linkURL.absoluteString == "https://example.com")
         
+        #if canImport(Darwin)
         let emphasis = attributedString[range].inlinePresentationIntent
         #expect(emphasis == .stronglyEmphasized)
+        #endif
     }
     
     @Test

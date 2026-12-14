@@ -1,5 +1,9 @@
 import Foundation
-import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 import DocumentDecoder
 import RegexBuilder
 
@@ -137,16 +141,24 @@ extension DocumentDecoder {
         // Apply styling based on HTML element type
         switch tagName {
         case "strong", "b":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .stronglyEmphasized
+            #endif
             
         case "em", "i":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .emphasized
+            #endif
             
         case "u":
+            #if canImport(UIKit) || canImport(AppKit)
             container.underlineStyle = .single
+            #endif
             
         case "strike", "s", "del":
+            #if canImport(UIKit) || canImport(AppKit)
             container.strikethroughStyle = .single
+            #endif
             
         case "a":
             if let href = node.getAttribute("href"),
@@ -154,14 +166,20 @@ extension DocumentDecoder {
                 container.link = url
             }
             container.html = HTMLAttributeValue(attributes: node.attributes)
+            #if canImport(UIKit) || canImport(AppKit)
             container.foregroundColor = Color.tintColor
+            #endif
             
         case "h1", "h2", "h3", "h4", "h5", "h6":
             // 見出しには強調スタイルを適用
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .stronglyEmphasized
+            #endif
             
         case "code", "pre":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .code
+            #endif
             
         default:
             break
