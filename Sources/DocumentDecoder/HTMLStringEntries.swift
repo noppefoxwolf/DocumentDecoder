@@ -1,6 +1,6 @@
-// Parsed from a single raw string literal to avoid slow type-checking of a 2,125-entry dictionary literal.
+// Parsed from a single raw StaticString via UTF-8 byte scanning to avoid slow type-checking of a 2,125-entry dictionary literal.
 let entiries: [String: String] = {
-    let raw = #"""
+    let raw: StaticString = #"""
 gne	⪈
 zeetrf	ℨ
 otimes	⊗
@@ -2127,11 +2127,25 @@ Hstrok	Ħ
 psi	ψ
 """#
     var dict = Dictionary<String, String>(minimumCapacity: 2125)
-    for line in raw.split(separator: "\n") {
-        guard let tabIndex = line.firstIndex(of: "\t") else { continue }
-        let key = String(line[..<tabIndex])
-        let value = String(line[line.index(after: tabIndex)...])
-        dict[key] = value
+    raw.withUTF8Buffer { buffer in
+        var lineStart = 0
+        let count = buffer.count
+        while lineStart < count {
+            var tabIndex = -1
+            var index = lineStart
+            while index < count {
+                let byte = buffer[index]
+                if byte == 0x0A { break }
+                if byte == 0x09 && tabIndex == -1 { tabIndex = index }
+                index += 1
+            }
+            if tabIndex != -1 {
+                let key = String(decoding: buffer[lineStart..<tabIndex], as: UTF8.self)
+                let value = String(decoding: buffer[(tabIndex + 1)..<index], as: UTF8.self)
+                dict[key] = value
+            }
+            lineStart = index + 1
+        }
     }
     dict["NewLine"] = "\n"
     return dict
