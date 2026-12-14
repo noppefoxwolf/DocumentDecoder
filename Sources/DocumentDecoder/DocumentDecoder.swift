@@ -415,8 +415,7 @@ public final class HTMLNode {
 
     // HTMLエンティティをデコードする関数
     func decodeHTMLEntities(_ string: String) -> String {
-        let decoder = HTMLStringDecoder()
-        return decoder.decode(string)
+        HTMLStringDecoder.decode(string)
     }
 
     public func hasClass(_ className: String) -> Bool {

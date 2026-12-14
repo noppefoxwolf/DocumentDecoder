@@ -84,6 +84,27 @@ struct DocumentDecoderTests {
     }
 
     @Test
+    func testHTMLStringDecoderEdgeCases() {
+        // Numeric character references (decimal, lowercase hex, uppercase hex)
+        #expect(HTMLStringDecoder.decode("&#60;&#x3e;&#X1F600;") == "<>😀")
+        // Invalid numeric references should remain untouched
+        #expect(HTMLStringDecoder.decode("&#123abc;") == "&#123abc;")
+        #expect(HTMLStringDecoder.decode("&#999999999999999999999;") == "&#999999999999999999999;")
+        #expect(HTMLStringDecoder.decode("&#x110000;") == "&#x110000;")
+        #expect(HTMLStringDecoder.decode("&#;") == "&#;")
+        #expect(HTMLStringDecoder.decode("&#x;") == "&#x;")
+        // Unknown / malformed / consecutive ampersands
+        #expect(HTMLStringDecoder.decode("&unknown;") == "&unknown;")
+        #expect(HTMLStringDecoder.decode("a & b &lt; c &") == "a & b < c &")
+        #expect(HTMLStringDecoder.decode("&&lt;") == "&<")
+        #expect(HTMLStringDecoder.decode("&;") == "&;")
+        // Multibyte text mixed with entities
+        #expect(HTMLStringDecoder.decode("日本語 &amp; 絵文字😀 &lt;テスト&gt;") == "日本語 & 絵文字😀 <テスト>")
+        // Plain text without ampersand
+        #expect(HTMLStringDecoder.decode("plain text") == "plain text")
+    }
+
+    @Test
     func testParseHTMLEntitiesEdgeCases() {
         let parsed = parseHTMLEntities("a=1\r\n\n=missingKey\nmissingVal=\nnoSeparator\nequals==\nd=4")
         #expect(parsed == [

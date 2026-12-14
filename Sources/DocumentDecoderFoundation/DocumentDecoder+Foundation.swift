@@ -100,6 +100,7 @@ extension DocumentDecoder {
 
     private func mergeElementAttributes(_ attributes: AttributeContainer, into attributedString: inout AttributedString) {
         let range = attributedString.startIndex..<attributedString.endIndex
+        #if canImport(Darwin)
         guard let parentIntent = attributes.inlinePresentationIntent else {
             attributedString[range].mergeAttributes(attributes)
             return
@@ -116,6 +117,9 @@ extension DocumentDecoder {
                 attributedString[run.range].inlinePresentationIntent = parentIntent
             }
         }
+        #else
+        attributedString[range].mergeAttributes(attributes)
+        #endif
     }
 
     private func trimTrailingWhitespace(in attributedString: inout AttributedString) {
@@ -149,17 +153,21 @@ extension DocumentDecoder {
 
         switch tagName {
         case "strong", "b":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .stronglyEmphasized
-
+            #endif
         case "em", "i":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .emphasized
-
+            #endif
         case "u":
+            #if canImport(UIKit) || canImport(AppKit)
             container.underlineStyle = .single
-
+            #endif
         case "strike", "s", "del":
+            #if canImport(UIKit) || canImport(AppKit)
             container.strikethroughStyle = .single
-
+            #endif
         case "a":
             if let href = node.getAttribute("href"),
                let url = URL(string: href) {
@@ -169,13 +177,14 @@ extension DocumentDecoder {
             #if canImport(UIKit) || canImport(AppKit)
             container.foregroundColor = Color.tintColor
             #endif
-
         case "h1", "h2", "h3", "h4", "h5", "h6":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .stronglyEmphasized
-
+            #endif
         case "code", "pre":
+            #if canImport(Darwin)
             container.inlinePresentationIntent = .code
-
+            #endif
         default:
             break
         }

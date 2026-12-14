@@ -1,12 +1,13 @@
 import Foundation
 
-extension NSAttributedString.Key {
-    static var invisible: NSAttributedString.Key { NSAttributedString.Key("InvisibleAttribute") }
-}
-
 public enum InvisibleAttribute: CodableAttributedStringKey {
     public typealias Value = String
-    public static var name: String { NSAttributedString.Key.invisible.rawValue }
+    public static var name: String { "InvisibleAttribute" }
+}
+
+#if canImport(ObjectiveC)
+extension NSAttributedString.Key {
+    static var invisible: NSAttributedString.Key { NSAttributedString.Key(InvisibleAttribute.name) }
 }
 
 extension InvisibleAttribute: ObjectiveCConvertibleAttributedStringKey {
@@ -26,4 +27,4 @@ public final class InvisibleAttributeObject: NSObject {
         self.originalString = originalString
     }
 }
-
+#endif

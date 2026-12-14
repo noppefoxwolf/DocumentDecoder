@@ -1,12 +1,13 @@
 import Foundation
 
-extension NSAttributedString.Key {
-    static var ellipsis: NSAttributedString.Key { NSAttributedString.Key("EllipsisAttribute") }
-}
-
 public enum EllipsisAttribute: CodableAttributedStringKey {
     public typealias Value = String
-    public static var name: String { NSAttributedString.Key.ellipsis.rawValue }
+    public static var name: String { "EllipsisAttribute" }
+}
+
+#if canImport(ObjectiveC)
+extension NSAttributedString.Key {
+    static var ellipsis: NSAttributedString.Key { NSAttributedString.Key(EllipsisAttribute.name) }
 }
 
 extension EllipsisAttribute: ObjectiveCConvertibleAttributedStringKey {
@@ -26,4 +27,4 @@ public final class EllipsisAttributeObject: NSObject {
         self.originalString = originalString
     }
 }
-
+#endif

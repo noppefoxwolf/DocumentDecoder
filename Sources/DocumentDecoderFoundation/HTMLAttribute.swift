@@ -7,13 +7,18 @@ import UIKit
 import AppKit
 #endif
 
-extension NSAttributedString.Key {
-    static var html: NSAttributedString.Key { NSAttributedString.Key("HTMLAttribute") }
-}
-
 public enum HTMLAttribute: CodableAttributedStringKey {
     public typealias Value = HTMLAttributeValue
-    public static var name: String { NSAttributedString.Key.html.rawValue }
+    public static var name: String { "HTMLAttribute" }
+}
+
+public struct HTMLAttributeValue: Hashable, Codable, Sendable {
+    public let attributes: [String: String]
+}
+
+#if canImport(ObjectiveC)
+extension NSAttributedString.Key {
+    static var html: NSAttributedString.Key { NSAttributedString.Key(HTMLAttribute.name) }
 }
 
 extension HTMLAttribute: ObjectiveCConvertibleAttributedStringKey {
@@ -30,17 +35,14 @@ extension HTMLAttribute: ObjectiveCConvertibleAttributedStringKey {
     }
 }
 
-public struct HTMLAttributeValue: Hashable, Codable, Sendable {
-    public let attributes: [String : String]
-}
-
 public final class HTMLAttributeObject: NSObject {
-    public let attributes: [String : String]
-    
-    init(attributes: [String : String]) {
+    public let attributes: [String: String]
+
+    init(attributes: [String: String]) {
         self.attributes = attributes
     }
 }
+#endif
 
 extension AttributeScopes {
     public struct HTMLAttributes: AttributeScope {
@@ -49,11 +51,11 @@ extension AttributeScopes {
         public let ellipsis: EllipsisAttribute
 
         public let foundation: FoundationAttributes
-        
+
         #if canImport(UIKit)
         public let uiKit: UIKitAttributes
         #endif
-        
+
         #if canImport(AppKit)
         public let appKit: AppKitAttributes
         #endif
