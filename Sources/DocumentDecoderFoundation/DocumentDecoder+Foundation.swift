@@ -70,7 +70,7 @@ private struct AttributedStringRenderer {
                     result.append(AttributedString("\u{200B}", attributes: container))
                 }
                 return
-            case .default:
+            case .render:
                 break
             }
 
