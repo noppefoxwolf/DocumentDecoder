@@ -338,4 +338,34 @@ struct DocumentDecoderTests {
         #expect(quotedDiv.getAttribute("title") == "a > b")
         #expect(quotedDiv.innerHTML == "hi")
     }
+
+    @Test func testHTMLNodeClassAndAncestorHelpers() throws {
+        let decoder = DocumentDecoder()
+        let html = """
+        <div class="wrapper Quote-Inline">
+            <p class="body text-ellipsis"><span>nested</span></p>
+        </div>
+        """
+        let root: HTMLNode = try decoder.decode(from: html)
+        let div = try #require(root.querySelector("div"))
+        let p = try #require(root.querySelector("p"))
+        let span = try #require(root.querySelector("span"))
+
+        // hasClass (whitespace-delimited)
+        #expect(div.hasClass("wrapper"))
+        #expect(div.hasClass("Quote-Inline"))
+        #expect(!div.hasClass("Quote"))
+        #expect(!span.hasClass("wrapper"))
+
+        // hasClass(matching:)
+        #expect(p.hasClass { $0.contains("ellipsis") })
+        #expect(div.hasClass { $0.lowercased() == "quote-inline" })
+        #expect(!div.hasClass { $0.contains("ellipsis") })
+
+        // hasAncestor(where:)
+        #expect(p.hasAncestor { $0.hasClass("Quote-Inline") })
+        #expect(span.hasAncestor { $0.hasClass("Quote-Inline") })
+        #expect(span.hasAncestor { $0.name?.lowercased() == "p" })
+        #expect(!div.hasAncestor { $0.hasClass("Quote-Inline") })
+    }
 }

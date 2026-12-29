@@ -417,11 +417,40 @@ public final class HTMLNode {
     }
 
     public func hasClass(_ className: String) -> Bool {
+        hasClass { $0 == className }
+    }
+
+    public func hasClass(matching predicate: (Substring) -> Bool) -> Bool {
         guard let classAttribute = attributes["class"] else {
             return false
         }
 
-        return classAttribute.split(whereSeparator: \.isWhitespace).contains { $0 == className }
+        var index = classAttribute.startIndex
+        let end = classAttribute.endIndex
+        while index < end {
+            while index < end, classAttribute[index].isWhitespace {
+                classAttribute.formIndex(after: &index)
+            }
+            let tokenStart = index
+            while index < end, !classAttribute[index].isWhitespace {
+                classAttribute.formIndex(after: &index)
+            }
+            if tokenStart < index, predicate(classAttribute[tokenStart..<index]) {
+                return true
+            }
+        }
+        return false
+    }
+
+    public func hasAncestor(where predicate: (HTMLNode) -> Bool) -> Bool {
+        var current = parent
+        while let ancestor = current {
+            if predicate(ancestor) {
+                return true
+            }
+            current = ancestor.parent
+        }
+        return false
     }
 
     public var classList: [String] {
