@@ -70,19 +70,11 @@ public struct AttributedStringDecoder: Sendable {
         }
     }
 
-    public var elementDecodingStrategy: ElementDecodingStrategy
-    public var ellipsisDecodingStrategy: EllipsisDecodingStrategy
-    public var attributeDecodingStrategy: AttributeDecodingStrategy
+    public var elementDecodingStrategy: ElementDecodingStrategy = .standard
+    public var ellipsisDecodingStrategy: EllipsisDecodingStrategy = .none
+    public var attributeDecodingStrategy: AttributeDecodingStrategy = .standard
 
-    public init(
-        elementDecodingStrategy: ElementDecodingStrategy = .standard,
-        ellipsisDecodingStrategy: EllipsisDecodingStrategy = .none,
-        attributeDecodingStrategy: AttributeDecodingStrategy = .standard
-    ) {
-        self.elementDecodingStrategy = elementDecodingStrategy
-        self.ellipsisDecodingStrategy = ellipsisDecodingStrategy
-        self.attributeDecodingStrategy = attributeDecodingStrategy
-    }
+    public init() {}
 
     public func decode(from string: String) throws(DocumentDecoderError) -> AttributedString {
         let rootNode: HTMLNode = try DocumentDecoder().decode(from: string)

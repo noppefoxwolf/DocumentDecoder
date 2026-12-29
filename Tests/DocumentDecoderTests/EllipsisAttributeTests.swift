@@ -20,7 +20,9 @@ struct EllipsisAttributeTests {
         let html = """
         <p class=\"ellipsis\">This text should be truncated</p>
         """
-        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
+        decoder.elementDecodingStrategy = .activityPub
+        decoder.ellipsisDecodingStrategy = .activityPub
         let attributed = try decoder.decode(from: html)
         let text = String(attributed.characters)
         #expect(text.contains("This text should be truncated…"))
@@ -37,7 +39,9 @@ struct EllipsisAttributeTests {
     @Test
     func preservesChildAttributesWhenTrimmingTrailingWhitespace() throws {
         let html = "<div class=\"ellipsis\"><a href=\"https://example.com\"><strong>Bold</strong></a>   </div>"
-        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
+        decoder.elementDecodingStrategy = .activityPub
+        decoder.ellipsisDecodingStrategy = .activityPub
         let attributed = try decoder.decode(from: html)
 
         #expect(String(attributed.characters) == "Bold…")
@@ -50,7 +54,9 @@ struct EllipsisAttributeTests {
 
     @Test
     func preservesNestedInlinePresentationIntentsAndTrimsWhitespaceOnly() throws {
-        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
+        decoder.elementDecodingStrategy = .activityPub
+        decoder.ellipsisDecodingStrategy = .activityPub
         #if canImport(Darwin)
         let nested = try decoder.decode(from: "<strong><em>Both</em></strong>")
         let intent = nested.runs.first?.inlinePresentationIntent

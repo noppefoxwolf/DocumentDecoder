@@ -74,7 +74,9 @@ struct ClassAttributeTests {
         </div>
         """
         
-        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
+        decoder.elementDecodingStrategy = .activityPub
+        decoder.ellipsisDecodingStrategy = .activityPub
         let attributedString = try decoder.decode(from: html)
         let text = String(attributedString.characters)
         
@@ -92,7 +94,9 @@ struct ClassAttributeTests {
         </div>
         """
         
-        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
+        decoder.elementDecodingStrategy = .activityPub
+        decoder.ellipsisDecodingStrategy = .activityPub
         let attributedString = try decoder.decode(from: html)
         let text = String(attributedString.characters)
         
@@ -112,7 +116,9 @@ struct ClassAttributeTests {
         </div>
         """
         
-        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
+        decoder.elementDecodingStrategy = .activityPub
+        decoder.ellipsisDecodingStrategy = .activityPub
         let attributedString = try decoder.decode(from: html)
         let text = String(attributedString.characters)
         
