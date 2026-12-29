@@ -8,8 +8,8 @@ A lightweight, fast HTML parser and `AttributedString` decoder written in pure S
 
 - **Pure Swift HTML Parser**: Parses HTML documents into an `HTMLNode` tree using direct UTF-8 byte scanning with zero external dependencies.
 - **HTML Entity Decoding**: Decodes named, decimal, and hexadecimal HTML character references (`&amp;`, `&#39;`, `&#x1F600;`, etc.).
-- **CSS-style Querying**: Traverse and inspect elements with `querySelector(_:)`, `querySelectorAll(_:)`, `getAttribute(_:)`, `hasClass(_:)`, `classList`, `innerHTML`, and `outerHTML`.
-- **AttributedString Conversion**: `DocumentDecoderFoundation` converts HTML into `Foundation.AttributedString` with support for links, headings, inline formatting (`strong`, `em`, `u`, `s`, `code`, `pre`), and custom attributes (`ellipsis`, `invisible`, `html`).
+- **CSS-style Querying**: Traverse and inspect elements with `querySelector(_:)`, `querySelectorAll(_:)`, `getAttribute(_:)`, `hasClass(_:)`, `hasClass(matching:)`, `hasAncestor(where:)`, `classList`, `innerHTML`, and `outerHTML`.
+- **AttributedString Conversion**: `AttributedStringDecoder` converts HTML into `Foundation.AttributedString` with customizable `elementDecodingStrategy`, `ellipsisDecodingStrategy`, and `attributeDecodingStrategy` (including ActivityPub presets and custom attributes `ellipsis`, `invisible`, `html`).
 - **Swift 6 & Cross-Platform**: `Sendable` support, compatible with iOS, macOS, and Linux.
 
 ## Requirements
@@ -23,7 +23,7 @@ Add `DocumentDecoder` to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/noppefoxwolf/DocumentDecoder.git", from: "0.2.3")
+    .package(url: "https://github.com/noppefoxwolf/DocumentDecoder.git", from: "0.4.0")
 ]
 ```
 
@@ -63,25 +63,40 @@ if let link = document.querySelector("a") {
 ### Decoding to `AttributedString`
 
 ```swift
-import DocumentDecoder
 import DocumentDecoderFoundation
 
 let html = "<p>Hello, <strong>Swift</strong> &amp; <a href=\"https://example.com\">world</a>!</p>"
 
-let decoder = DocumentDecoder()
-let attributedText: AttributedString = try decoder.decode(from: html)
+let decoder = AttributedStringDecoder()
+let attributedText = try decoder.decode(from: html)
 
 for run in attributedText.runs {
     if let htmlAttributes = run.html?.attributes {
         print("Link attributes:", htmlAttributes)
     }
-    if let original = run.ellipsis {
-        print("Truncated text:", original)
+}
+```
+
+### Customizing `AttributedStringDecoder` (ActivityPub / Custom Strategies)
+
+```swift
+import DocumentDecoderFoundation
+
+var decoder = AttributedStringDecoder()
+decoder.elementDecodingStrategy = .custom { node in
+    if node.hasClass("reference-link-inline") {
+        return .omit
     }
-    if let hidden = run.invisible {
-        print("Invisible text:", hidden)
+    return AttributedStringDecoder.ElementDecodingStrategy.activityPub.action(for: node)
+}
+decoder.ellipsisDecodingStrategy = .activityPub
+decoder.attributeDecodingStrategy = .custom { node, attributes in
+    if node.hasClass("quote-inline") {
+        attributes.inlinePresentationIntent = .emphasized
     }
 }
+
+let attributedText = try decoder.decode(from: html)
 ```
 
 ## Modules
@@ -89,7 +104,7 @@ for run in attributedText.runs {
 | Module | Description |
 | --- | --- |
 | `DocumentDecoder` | Core HTML parser, `HTMLNode` DOM tree, CSS-style selectors, and HTML entity decoder. |
-| `DocumentDecoderFoundation` | `AttributedString` decoding extension and custom `AttributedStringKey` definitions (`HTMLAttribute`, `EllipsisAttribute`, `InvisibleAttribute`). |
+| `DocumentDecoderFoundation` | `AttributedStringDecoder`, decoding strategies, and custom `AttributedStringKey` definitions (`HTMLAttribute`, `EllipsisAttribute`, `InvisibleAttribute`). |
 
 ## License
 
