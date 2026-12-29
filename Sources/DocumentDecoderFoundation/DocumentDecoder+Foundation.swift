@@ -7,6 +7,17 @@ import AppKit
 #endif
 
 extension DocumentDecoder {
+    public func decode(
+        from string: String,
+        options: AttributedStringDecodingOptions = .default
+    ) throws(DocumentDecoderError) -> AttributedString {
+        let rootNode: HTMLNode = try decode(from: string)
+        var renderer = AttributedStringRenderer(options: options)
+        return renderer.render(rootNode)
+    }
+}
+
+private struct AttributedStringRenderer {
     private static let blockElements: Set<String> = [
         "div", "p", "h1", "h2", "h3", "h4", "h5", "h6",
         "ul", "ol", "li", "blockquote", "pre", "hr",
@@ -14,14 +25,17 @@ extension DocumentDecoder {
         "section", "article", "header", "footer", "nav", "aside"
     ]
 
-    public func decode(
-        from string: String,
-        options: AttributedStringDecodingOptions = .default
-    ) throws(DocumentDecoderError) -> AttributedString {
-        let rootNode: HTMLNode = try decode(from: string)
-        let attributedString = attributedString(from: rootNode, options: options)
+    let options: AttributedStringDecodingOptions
+    private var result = AttributedString()
 
-        let characters = attributedString.characters
+    init(options: AttributedStringDecodingOptions) {
+        self.options = options
+    }
+
+    mutating func render(_ rootNode: HTMLNode) -> AttributedString {
+        append(rootNode, inheritedAttributes: AttributeContainer())
+
+        let characters = result.characters
         guard let firstNonWhitespace = characters.firstIndex(where: { !$0.isWhitespace }),
               let lastNonWhitespace = characters.lastIndex(where: { !$0.isWhitespace }) else {
             return AttributedString()
@@ -29,64 +43,61 @@ extension DocumentDecoder {
 
         let trimmedEnd = characters.index(after: lastNonWhitespace)
         if firstNonWhitespace == characters.startIndex && trimmedEnd == characters.endIndex {
-            return attributedString
+            return result
         }
-        return AttributedString(attributedString[firstNonWhitespace..<trimmedEnd])
+        return AttributedString(result[firstNonWhitespace..<trimmedEnd])
     }
 
-    private func attributedString(from node: HTMLNode, options: AttributedStringDecodingOptions) -> AttributedString {
-        var result = AttributedString()
-
+    private mutating func append(_ node: HTMLNode, inheritedAttributes: AttributeContainer) {
         switch node.type {
         case .document:
             for child in node.children {
-                result.append(attributedString(from: child, options: options))
+                append(child, inheritedAttributes: inheritedAttributes)
             }
 
         case .element:
             switch options.elementAction(node) {
             case .omit:
-                return result
+                return
             case .replace(let replacement):
-                return replacement
+                result.append(replacement)
+                return
             case .invisible:
                 let original = extractText(from: node)
                 if !original.isEmpty {
-                    var container = AttributeContainer()
+                    var container = inheritedAttributes
                     container.invisible = original
-                    let placeholder = AttributedString("\u{200B}", attributes: container)
-                    result.append(placeholder)
+                    result.append(AttributedString("\u{200B}", attributes: container))
                 }
-                return result
+                return
             case .default:
                 break
             }
 
-            let attributes = attributesForElement(node)
-
             if node.name?.lowercased() == "br" {
-                result.append(AttributedString("\n"))
-                return result
+                result.append(AttributedString("\n", attributes: inheritedAttributes))
+                return
             }
 
+            let mergedAttributes = mergeAttributes(
+                inherited: inheritedAttributes,
+                element: attributesForElement(node)
+            )
+
+            let contentStart = result.endIndex
             for child in node.children {
-                var childAttributedString = attributedString(from: child, options: options)
-
-                if !childAttributedString.characters.isEmpty {
-                    mergeElementAttributes(attributes, into: &childAttributedString)
-                }
-
-                result.append(childAttributedString)
+                append(child, inheritedAttributes: mergedAttributes)
             }
 
-            if node.hasClass(matching: { $0.lowercased().contains("ellipsis") }) && !result.characters.isEmpty {
-                trimTrailingWhitespace(in: &result)
-                var container = AttributeContainer()
-                container.ellipsis = String(result.characters)
+            if node.hasClass(matching: { $0.lowercased().contains("ellipsis") }) && contentStart < result.endIndex {
+                trimTrailingWhitespace(from: contentStart)
+                let ellipsisText = String(result.characters[contentStart..<result.endIndex])
+                var container = mergedAttributes
+                container.ellipsis = ellipsisText
                 result.append(AttributedString("…", attributes: container))
             }
 
-            if isBlockElement(node.name) && !result.characters.isEmpty {
+            if isBlockElement(node.name) && contentStart < result.endIndex {
                 let chars = result.characters
                 let endsWithNewline = chars.last == "\n"
                 if node.name?.lowercased() == "p" {
@@ -101,45 +112,47 @@ extension DocumentDecoder {
             }
 
         case .text:
-            result = AttributedString(node.outerHTML)
-        }
-
-        return result
-    }
-
-    private func mergeElementAttributes(_ attributes: AttributeContainer, into attributedString: inout AttributedString) {
-        let range = attributedString.startIndex..<attributedString.endIndex
-        #if canImport(Darwin)
-        guard let parentIntent = attributes.inlinePresentationIntent else {
-            attributedString[range].mergeAttributes(attributes)
-            return
-        }
-
-        var otherAttributes = attributes
-        otherAttributes.inlinePresentationIntent = nil
-        attributedString[range].mergeAttributes(otherAttributes)
-
-        for run in attributedString.runs {
-            if let existingIntent = run.inlinePresentationIntent {
-                attributedString[run.range].inlinePresentationIntent = existingIntent.union(parentIntent)
-            } else {
-                attributedString[run.range].inlinePresentationIntent = parentIntent
+            let text = node.outerHTML
+            if !text.isEmpty {
+                result.append(AttributedString(text, attributes: inheritedAttributes))
             }
         }
-        #else
-        attributedString[range].mergeAttributes(attributes)
-        #endif
     }
 
-    private func trimTrailingWhitespace(in attributedString: inout AttributedString) {
-        let chars = attributedString.characters
-        if let lastNonWhitespace = chars.lastIndex(where: { !$0.isWhitespace }) {
-            let trimmedEnd = chars.index(after: lastNonWhitespace)
-            if trimmedEnd < chars.endIndex {
-                attributedString.removeSubrange(trimmedEnd..<chars.endIndex)
+    private func mergeAttributes(
+        inherited: AttributeContainer,
+        element: AttributeContainer
+    ) -> AttributeContainer {
+        var merged = inherited
+        #if canImport(Darwin)
+        let combinedIntent: InlinePresentationIntent?
+        switch (inherited.inlinePresentationIntent, element.inlinePresentationIntent) {
+        case (let lhs?, let rhs?):
+            combinedIntent = lhs.union(rhs)
+        case (let lhs?, nil):
+            combinedIntent = lhs
+        case (nil, let rhs?):
+            combinedIntent = rhs
+        case (nil, nil):
+            combinedIntent = nil
+        }
+        merged.merge(element, mergePolicy: .keepNew)
+        merged.inlinePresentationIntent = combinedIntent
+        #else
+        merged.merge(element, mergePolicy: .keepNew)
+        #endif
+        return merged
+    }
+
+    private mutating func trimTrailingWhitespace(from start: AttributedString.Index) {
+        let slice = result.characters[start..<result.endIndex]
+        if let lastNonWhitespace = slice.lastIndex(where: { !$0.isWhitespace }) {
+            let trimmedEnd = result.characters.index(after: lastNonWhitespace)
+            if trimmedEnd < result.endIndex {
+                result.removeSubrange(trimmedEnd..<result.endIndex)
             }
         } else {
-            attributedString = AttributedString()
+            result.removeSubrange(start..<result.endIndex)
         }
     }
 
@@ -203,12 +216,5 @@ extension DocumentDecoder {
         case .element, .document:
             return node.children.map { extractText(from: $0) }.joined()
         }
-    }
-
-    private func hasClass(_ node: HTMLNode, matching predicate: (String) -> Bool) -> Bool {
-        guard let classAttribute = node.getAttribute("class") else {
-            return false
-        }
-        return classAttribute.split(whereSeparator: \.isWhitespace).contains { predicate($0.lowercased()) }
     }
 }

@@ -380,4 +380,20 @@ struct DocumentDecoderFoundationTests {
         }
         #expect(foundColoredLink)
     }
+
+    @Test
+    func testDeeplyNestedLinkAndEmphasisPreservation() throws {
+        let decoder = DocumentDecoder()
+        let html = """
+        <a href="https://example.com"><strong><em>Bold Italic Link</em></strong></a>
+        """
+        let attributedString: AttributedString = try decoder.decode(from: html)
+
+        #expect(String(attributedString.characters) == "Bold Italic Link")
+        let range = attributedString.startIndex..<attributedString.endIndex
+        #expect(attributedString[range].link?.absoluteString == "https://example.com")
+        #if canImport(Darwin)
+        #expect(attributedString[range].inlinePresentationIntent == [.stronglyEmphasized, .emphasized])
+        #endif
+    }
 }
