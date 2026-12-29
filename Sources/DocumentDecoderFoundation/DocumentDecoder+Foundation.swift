@@ -14,9 +14,12 @@ extension DocumentDecoder {
         "section", "article", "header", "footer", "nav", "aside"
     ]
 
-    public func decode(from string: String) throws(DocumentDecoderError) -> AttributedString {
+    public func decode(
+        from string: String,
+        options: AttributedStringDecodingOptions = .default
+    ) throws(DocumentDecoderError) -> AttributedString {
         let rootNode: HTMLNode = try decode(from: string)
-        let attributedString = attributedString(from: rootNode)
+        let attributedString = attributedString(from: rootNode, options: options)
 
         let characters = attributedString.characters
         guard let firstNonWhitespace = characters.firstIndex(where: { !$0.isWhitespace }),
@@ -31,18 +34,22 @@ extension DocumentDecoder {
         return AttributedString(attributedString[firstNonWhitespace..<trimmedEnd])
     }
 
-    private func attributedString(from node: HTMLNode) -> AttributedString {
+    private func attributedString(from node: HTMLNode, options: AttributedStringDecodingOptions) -> AttributedString {
         var result = AttributedString()
 
         switch node.type {
         case .document:
             for child in node.children {
-                result.append(attributedString(from: child))
+                result.append(attributedString(from: child, options: options))
             }
 
         case .element:
-            if hasClass(node, matching: { $0 == "invisible" || $0 == "reference-link-inline" }) ||
-               (node.name?.lowercased() == "p" && hasClass(node, matching: { $0 == "quote-inline" })) {
+            switch options.elementAction(node) {
+            case .omit:
+                return result
+            case .replace(let replacement):
+                return replacement
+            case .invisible:
                 let original = extractText(from: node)
                 if !original.isEmpty {
                     var container = AttributeContainer()
@@ -51,6 +58,8 @@ extension DocumentDecoder {
                     result.append(placeholder)
                 }
                 return result
+            case .default:
+                break
             }
 
             let attributes = attributesForElement(node)
@@ -61,7 +70,7 @@ extension DocumentDecoder {
             }
 
             for child in node.children {
-                var childAttributedString = attributedString(from: child)
+                var childAttributedString = attributedString(from: child, options: options)
 
                 if !childAttributedString.characters.isEmpty {
                     mergeElementAttributes(attributes, into: &childAttributedString)
@@ -70,7 +79,7 @@ extension DocumentDecoder {
                 result.append(childAttributedString)
             }
 
-            if hasClass(node, matching: { $0.contains("ellipsis") }) && !result.characters.isEmpty {
+            if node.hasClass(matching: { $0.lowercased().contains("ellipsis") }) && !result.characters.isEmpty {
                 trimTrailingWhitespace(in: &result)
                 var container = AttributeContainer()
                 container.ellipsis = String(result.characters)
