@@ -20,7 +20,7 @@ struct InvisibleAttributeTests {
         let html = """
         <p>Visible <span class="invisible">Hidden content</span> after</p>
         """
-        let decoder = AttributedStringDecoder.activityPub
+        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
         let attributed = try decoder.decode(from: html)
         let text = String(attributed.characters)
         #expect(!text.contains("Hidden content"))

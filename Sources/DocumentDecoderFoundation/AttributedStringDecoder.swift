@@ -80,13 +80,6 @@ public struct AttributedStringDecoder: Sendable {
         self.attributeDecodingStrategy = attributeDecodingStrategy
     }
 
-    public static var activityPub: Self {
-        Self(
-            elementDecodingStrategy: .activityPub,
-            ellipsisDecodingStrategy: .activityPub
-        )
-    }
-
     public func decode(from string: String) throws(DocumentDecoderError) -> AttributedString {
         let rootNode: HTMLNode = try DocumentDecoder().decode(from: string)
         var renderer = AttributedStringRenderer(decoder: self)

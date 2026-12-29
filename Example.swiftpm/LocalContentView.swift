@@ -41,7 +41,7 @@ struct LocalContentView: View {
     
     private func loadAttributedString() {
         do {
-            let decoder = AttributedStringDecoder.activityPub
+            let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
             let decodedText: AttributedString = try decoder.decode(from: htmlExample)
             attributedText = decodedText
         } catch {

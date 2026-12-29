@@ -147,7 +147,7 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testEllipsisClass() throws {
-        let decoder = AttributedStringDecoder.activityPub
+        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
         let html = """
         <p class="ellipsis">This text should be truncated</p>
         <span class="text-ellipsis">Another ellipsis text</span>
@@ -167,7 +167,7 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testEllipsisClassWithNestedElements() throws {
-        let decoder = AttributedStringDecoder.activityPub
+        let decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
         let html = """
         <div class="ellipsis">
           <strong>Bold text</strong> with <em>italic</em>
