@@ -32,8 +32,7 @@ struct QuoteInlineTests {
 
         let expectedText = """
         VivaldiからのWebサイトの共有でページタイトルが出てこない問題、いつの間にか解決したっぽい？
-        どこかの更新で対策してくれたのかな、ありがたい。
-        QT: \u{200B}fedibird.com/@sk_tak/117728283…\u{200B}\u{200B}
+        どこかの更新で対策してくれたのかな、ありがたい。\u{200B}\u{200B}
 
         #きつねかわいい #fedibird
         """
@@ -44,8 +43,6 @@ struct QuoteInlineTests {
             guard let link = run.link else { return nil }
             return (String(attributedString[run.range].characters), link.absoluteString)
         }
-        #expect(links.contains { $0.0 == "\u{200B}" && $0.1 == "https://fedibird.com/@sk_tak/117728283443905743" })
-        #expect(links.contains { $0.0 == "fedibird.com/@sk_tak/117728283" && $0.1 == "https://fedibird.com/@sk_tak/117728283443905743" })
         #expect(links.contains { $0.0 == "#きつねかわいい" && $0.1 == "https://fedibird.com/tags/%E3%81%8D%E3%81%A4%E3%81%AD%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84" })
         #expect(links.contains { $0.0 == "#fedibird" && $0.1 == "https://fedibird.com/tags/fedibird" })
     }

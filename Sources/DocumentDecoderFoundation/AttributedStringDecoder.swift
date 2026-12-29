@@ -24,8 +24,12 @@ public struct AttributedStringDecoder: Sendable {
             case .standard:
                 return .render
             case .activityPub:
-                if node.hasClass(matching: { $0.lowercased() == "invisible" || $0.lowercased() == "reference-link-inline" }) ||
-                   (node.name?.lowercased() == "p" && node.hasClass(matching: { $0.lowercased() == "quote-inline" })) {
+                if node.hasClass(matching: {
+                    let lowercased = $0.lowercased()
+                    return lowercased == "invisible" ||
+                        lowercased == "reference-link-inline" ||
+                        lowercased == "quote-inline"
+                }) {
                     return .invisible
                 }
                 return .render

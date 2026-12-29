@@ -83,13 +83,13 @@ struct AttributedStringDecoderTests {
         let html = """
         <div class="quote-inline"><p>quoted paragraph</p></div><p>body</p>
         """
-        var decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
         decoder.elementDecodingStrategy = .custom { node in
             if node.name?.lowercased() == "p",
                node.hasAncestor(where: { $0.hasClass(matching: { $0.lowercased() == "quote-inline" }) }) {
                 return .replace(AttributedString("[quote]\n"))
             }
-            return AttributedStringDecoder.ElementDecodingStrategy.activityPub.action(for: node)
+            return .render
         }
 
         let attributedString = try decoder.decode(from: html)
@@ -122,7 +122,7 @@ struct AttributedStringDecoderTests {
         let html = """
         <p>hello <span class="quote-inline">QT: <a href="https://example.com">link</a></span></p>
         """
-        var decoder = AttributedStringDecoder(elementDecodingStrategy: .activityPub, ellipsisDecodingStrategy: .activityPub)
+        var decoder = AttributedStringDecoder()
         decoder.attributeDecodingStrategy = .custom { node, attributes in
             if node.hasClass("quote-inline") {
                 #if canImport(Darwin)
