@@ -15,7 +15,7 @@ A lightweight, fast HTML parser and `AttributedString` decoder written in pure S
 ## Requirements
 
 - Swift 6.4+
-- iOS 18.0+ / macOS 15.0+ / Linux
+- iOS 17.0+ / macOS 15.0+ / Linux
 
 ## Installation
 

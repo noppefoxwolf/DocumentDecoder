@@ -12,7 +12,7 @@ let sharedSwiftSettings: [SwiftSetting] = [
 
 let package = Package(
     name: "DocumentDecoder",
-    platforms: [.iOS(.v18), .macOS(.v15)],
+    platforms: [.iOS(.v17), .macOS(.v15)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
