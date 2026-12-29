@@ -79,10 +79,11 @@ private struct AttributedStringRenderer {
                 return
             }
 
-            let mergedAttributes = mergeAttributes(
+            var mergedAttributes = mergeAttributes(
                 inherited: inheritedAttributes,
                 element: attributesForElement(node)
             )
+            options.decorate(node, &mergedAttributes)
 
             let contentStart = result.endIndex
             for child in node.children {

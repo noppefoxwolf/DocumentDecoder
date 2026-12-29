@@ -10,11 +10,14 @@ public enum ElementDecodingAction: Sendable {
 
 public struct AttributedStringDecodingOptions: Sendable {
     public var elementAction: @Sendable (HTMLNode) -> ElementDecodingAction
+    public var decorate: @Sendable (HTMLNode, inout AttributeContainer) -> Void
 
     public init(
-        elementAction: @escaping @Sendable (HTMLNode) -> ElementDecodingAction = Self.defaultElementAction(for:)
+        elementAction: @escaping @Sendable (HTMLNode) -> ElementDecodingAction = Self.defaultElementAction(for:),
+        decorate: @escaping @Sendable (HTMLNode, inout AttributeContainer) -> Void = { _, _ in }
     ) {
         self.elementAction = elementAction
+        self.decorate = decorate
     }
 
     public static let `default` = Self()
@@ -26,6 +29,18 @@ public struct AttributedStringDecodingOptions: Sendable {
         var copy = self
         copy.elementAction = { node in
             overrideAction(node) ?? base(node)
+        }
+        return copy
+    }
+
+    public func decorating(
+        _ additionalDecorate: @escaping @Sendable (HTMLNode, inout AttributeContainer) -> Void
+    ) -> Self {
+        let base = self.decorate
+        var copy = self
+        copy.decorate = { node, attributes in
+            base(node, &attributes)
+            additionalDecorate(node, &attributes)
         }
         return copy
     }

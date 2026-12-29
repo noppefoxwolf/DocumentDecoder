@@ -2,6 +2,11 @@ import Testing
 import Foundation
 import DocumentDecoder
 import DocumentDecoderFoundation
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 @Suite
 struct AttributedStringDecodingOptionsTests {
@@ -98,5 +103,43 @@ struct AttributedStringDecodingOptionsTests {
         let text = String(attributedString.characters)
 
         #expect(text == "first\n\nsecond")
+    }
+
+    @Test
+    func decorateElementsWhilePreservingChildren() throws {
+        let html = """
+        <p>hello <span class="quote-inline">QT: <a href="https://example.com">link</a></span></p>
+        """
+        let options = AttributedStringDecodingOptions.default
+            .decorating { node, attributes in
+                if node.hasClass("quote-inline") {
+                    #if canImport(Darwin)
+                    attributes.inlinePresentationIntent = .emphasized
+                    #endif
+                }
+            }
+            .decorating { node, attributes in
+                if node.name?.lowercased() == "a" {
+                    #if canImport(UIKit)
+                    attributes.uiKit.foregroundColor = nil
+                    #elseif canImport(AppKit)
+                    attributes.appKit.foregroundColor = nil
+                    #endif
+                }
+            }
+
+        let decoder = DocumentDecoder()
+        let attributedString: AttributedString = try decoder.decode(from: html, options: options)
+        #expect(String(attributedString.characters) == "hello QT: link")
+
+        let linkRun = try #require(attributedString.runs.first { $0.link?.absoluteString == "https://example.com" })
+        #if canImport(Darwin)
+        #expect(linkRun.inlinePresentationIntent == .emphasized)
+        #endif
+        #if canImport(UIKit)
+        #expect(linkRun.uiKit.foregroundColor == nil)
+        #elseif canImport(AppKit)
+        #expect(linkRun.appKit.foregroundColor == nil)
+        #endif
     }
 }
