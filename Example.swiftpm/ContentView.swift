@@ -44,7 +44,7 @@ struct ContentView: View {
     @State private var enableActivityPubEllipsis: Bool = true
     @State private var showZeroWidthSpace: Bool = false
 
-    private var decodedResult: Result<AttributedString, DocumentDecoderError> {
+    private var decodedResult: Result<AttributedString, any Error> {
         var decoder = AttributedStringDecoder()
         switch elementMode {
         case .standard:
