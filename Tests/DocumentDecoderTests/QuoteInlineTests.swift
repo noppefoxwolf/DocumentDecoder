@@ -1,5 +1,6 @@
 import Testing
 import DocumentDecoder
+import DocumentDecoderFoundation
 import Foundation
 
 @Suite
@@ -11,7 +12,7 @@ struct QuoteInlineTests {
         """
         
         let decoder = DocumentDecoder()
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         let text = String(attributedString.characters)
         
         let expectedText = "​dawn"
@@ -26,7 +27,7 @@ struct QuoteInlineTests {
         """
 
         let decoder = DocumentDecoder()
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         let text = String(attributedString.characters)
 
         let expectedText = """

@@ -153,7 +153,7 @@ struct DocumentDecoderFoundationTests {
         <span class="text-ellipsis">Another ellipsis text</span>
         <div class="some-class ellipsis other-class">Div with ellipsis</div>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         
         let stringValue = String(attributedString.characters)
         
@@ -173,7 +173,7 @@ struct DocumentDecoderFoundationTests {
           <strong>Bold text</strong> with <em>italic</em>
         </div>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         
         let stringValue = String(attributedString.characters)
         

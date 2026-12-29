@@ -9,7 +9,7 @@ import AppKit
 extension DocumentDecoder {
     public func decode(
         from string: String,
-        options: AttributedStringDecodingOptions = .default
+        options: AttributedStringDecodingOptions = .standard
     ) throws(DocumentDecoderError) -> AttributedString {
         let rootNode: HTMLNode = try decode(from: string)
         var renderer = AttributedStringRenderer(options: options)
@@ -90,7 +90,7 @@ private struct AttributedStringRenderer {
                 append(child, inheritedAttributes: mergedAttributes)
             }
 
-            if node.hasClass(matching: { $0.lowercased().contains("ellipsis") }) && contentStart < result.endIndex {
+            if options.isEllipsis(node) && contentStart < result.endIndex {
                 trimTrailingWhitespace(from: contentStart)
                 let ellipsisText = String(result.characters[contentStart..<result.endIndex])
                 var container = mergedAttributes

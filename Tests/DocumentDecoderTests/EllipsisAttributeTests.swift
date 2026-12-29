@@ -21,7 +21,7 @@ struct EllipsisAttributeTests {
         <p class=\"ellipsis\">This text should be truncated</p>
         """
         let decoder = DocumentDecoder()
-        let attributed: AttributedString = try decoder.decode(from: html)
+        let attributed: AttributedString = try decoder.decode(from: html, options: .activityPub)
         let text = String(attributed.characters)
         #expect(text.contains("This text should be truncated…"))
         var found = false
@@ -38,7 +38,7 @@ struct EllipsisAttributeTests {
     func preservesChildAttributesWhenTrimmingTrailingWhitespace() throws {
         let html = "<div class=\"ellipsis\"><a href=\"https://example.com\"><strong>Bold</strong></a>   </div>"
         let decoder = DocumentDecoder()
-        let attributed: AttributedString = try decoder.decode(from: html)
+        let attributed: AttributedString = try decoder.decode(from: html, options: .activityPub)
 
         #expect(String(attributed.characters) == "Bold…")
         let boldRun = attributed.runs.first { String(attributed[$0.range].characters) == "Bold" }

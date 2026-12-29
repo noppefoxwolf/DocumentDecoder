@@ -10,17 +10,33 @@ public enum ElementDecodingAction: Sendable {
 
 public struct AttributedStringDecodingOptions: Sendable {
     public var elementAction: @Sendable (HTMLNode) -> ElementDecodingAction
+    public var isEllipsis: @Sendable (HTMLNode) -> Bool
     public var decorate: @Sendable (HTMLNode, inout AttributeContainer) -> Void
 
     public init(
-        elementAction: @escaping @Sendable (HTMLNode) -> ElementDecodingAction = Self.defaultElementAction(for:),
+        elementAction: @escaping @Sendable (HTMLNode) -> ElementDecodingAction = { _ in .render },
+        isEllipsis: @escaping @Sendable (HTMLNode) -> Bool = { _ in false },
         decorate: @escaping @Sendable (HTMLNode, inout AttributeContainer) -> Void = { _, _ in }
     ) {
         self.elementAction = elementAction
+        self.isEllipsis = isEllipsis
         self.decorate = decorate
     }
 
-    public static let `default` = Self()
+    public static let standard = Self()
+
+    public static let activityPub = Self(
+        elementAction: { node in
+            if node.hasClass(matching: { $0.lowercased() == "invisible" || $0.lowercased() == "reference-link-inline" }) ||
+               (node.name?.lowercased() == "p" && node.hasClass(matching: { $0.lowercased() == "quote-inline" })) {
+                return .invisible
+            }
+            return .render
+        },
+        isEllipsis: { node in
+            node.hasClass(matching: { $0.lowercased().contains("ellipsis") })
+        }
+    )
 
     public func overriding(
         _ overrideAction: @escaping @Sendable (HTMLNode) -> ElementDecodingAction?
@@ -43,13 +59,5 @@ public struct AttributedStringDecodingOptions: Sendable {
             additionalDecorate(node, &attributes)
         }
         return copy
-    }
-
-    public static func defaultElementAction(for node: HTMLNode) -> ElementDecodingAction {
-        if node.hasClass(matching: { $0.lowercased() == "invisible" || $0.lowercased() == "reference-link-inline" }) ||
-           (node.name?.lowercased() == "p" && node.hasClass(matching: { $0.lowercased() == "quote-inline" })) {
-            return .invisible
-        }
-        return .render
     }
 }

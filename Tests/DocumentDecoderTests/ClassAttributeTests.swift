@@ -75,7 +75,7 @@ struct ClassAttributeTests {
         """
         
         let decoder = DocumentDecoder()
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         let text = String(attributedString.characters)
         
         // The invisible content should not appear in the final text
@@ -93,7 +93,7 @@ struct ClassAttributeTests {
         """
         
         let decoder = DocumentDecoder()
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         let text = String(attributedString.characters)
         
         #expect(!text.contains("This should be hidden despite other classes"), "Should not contain invisible content")
@@ -113,7 +113,7 @@ struct ClassAttributeTests {
         """
         
         let decoder = DocumentDecoder()
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
         let text = String(attributedString.characters)
         
         #expect(text.contains("Before invisible"), "Should contain content before invisible element")
