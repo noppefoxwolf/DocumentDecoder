@@ -4,19 +4,19 @@ import DocumentDecoderFoundation
 
 struct ContentView: View {
     enum Sample: String, CaseIterable, Identifiable {
-        case fedibird = "Fedibird"
-        case mastodonQuote = "Mastodon Quote"
+        case inlineQuoteAndRef = "Inline Quote & Ref"
+        case paragraphQuote = "Paragraph Quote"
         case richHTML = "Rich HTML"
 
         var id: String { rawValue }
 
         var html: String {
             switch self {
-            case .fedibird:
+            case .inlineQuoteAndRef:
                 return """
                 <p>Today's build is looking much cleaner!<br>Sharing a quick update with inline quote and reference links.<span class="quote-inline"><br>QT: <a class="status-url-link" data-status-account-acct="alice" data-status-id="100000000000000001" href="https://example.social/@alice/100000000000000001" rel="nofollow noopener noreferrer" target="_blank"><span class="invisible">https://</span><span class="ellipsis">example.social/@alice/10000000</span><span class="invisible">0000000001</span></a></span><span class="reference-link-inline"> <a href="https://example.social/@alice/100000000000000002/references" target="_blank" rel="noopener noreferrer" class="status-link unhandled-link" data-status-id="100000000000000002">[Ref]</a></span></p><p><a href="https://example.social/tags/swift" class="mention hashtag" rel="tag">#<span>swift</span></a> <a href="https://example.social/tags/activitypub" class="mention hashtag" rel="tag">#<span>activitypub</span></a> </p>
                 """
-            case .mastodonQuote:
+            case .paragraphQuote:
                 return """
                 <p class="quote-inline">RE: <a href="https://example.social/@bob/100000000000000003" target="_blank" rel="nofollow noopener" translate="no"><span class="invisible">https://</span><span class="ellipsis">example.social/@bob/1000000000</span><span class="invisible">00000003</span></a></p><p>Hello <strong>ActivityPub</strong>! Check <a href="https://example.com/very/long/path/to/article"><span class="invisible">https://</span><span class="ellipsis">example.com/very/long/path/to/</span><span class="invisible">article</span></a></p>
                 """
@@ -38,8 +38,8 @@ struct ContentView: View {
         var id: String { rawValue }
     }
 
-    @State private var selectedSample: Sample = .fedibird
-    @State private var htmlText: String = Sample.fedibird.html
+    @State private var selectedSample: Sample = .inlineQuoteAndRef
+    @State private var htmlText: String = Sample.inlineQuoteAndRef.html
     @State private var elementMode: ElementMode = .activityPub
     @State private var enableActivityPubEllipsis: Bool = true
     @State private var showZeroWidthSpace: Bool = false
