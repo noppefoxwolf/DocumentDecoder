@@ -8,9 +8,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testPlainTextConversion() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "Hello, world!"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count == 13)
         #expect(String(attributedString.characters) == "Hello, world!")
@@ -18,9 +18,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testSimpleHTMLTagsConversion() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<p>This is a <strong>bold</strong> and <em>italic</em> text.</p>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("This is a bold and italic text."))
@@ -28,9 +28,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testLinkConversion() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<a href=\"https://example.com\">Link</a>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count == 4)
         #expect(String(attributedString.characters) == "Link")
@@ -43,14 +43,14 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testFormattingTags() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <u>Underlined</u>
         <s>Strikethrough</s>
         <del>Deleted</del>
         <code>Code block</code>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("Underlined"))
@@ -63,9 +63,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testHeadingElements() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<h1>Heading 1</h1><h2>Heading 2</h2>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("Heading 1"))
@@ -77,9 +77,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testNestedElements() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<div><p>Paragraph <strong><em>with</em> styling</strong></p></div>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("Paragraph with styling"))
@@ -87,9 +87,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testLineBreak() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "Line 1<br>Line 2"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("Line 1\nLine 2"))
@@ -97,7 +97,7 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testInlineStyles() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <span style="color:red">Red text</span>
         <span style="font-weight:bold">Bold text</span>
@@ -105,7 +105,7 @@ struct DocumentDecoderFoundationTests {
         <span style="text-decoration:underline">Underlined text</span>
         <span style="text-decoration:line-through">Strikethrough text</span>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("Red text"))
@@ -119,7 +119,7 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testComplexDocument() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <div>
           <h1>Main Heading</h1>
@@ -131,7 +131,7 @@ struct DocumentDecoderFoundationTests {
           <a href="https://example.com">Visit Example</a>
         </div>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(attributedString.characters.count > 0)
         #expect(String(attributedString.characters).contains("Main Heading"))
@@ -147,13 +147,13 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testEllipsisClass() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder.activityPub
         let html = """
         <p class="ellipsis">This text should be truncated</p>
         <span class="text-ellipsis">Another ellipsis text</span>
         <div class="some-class ellipsis other-class">Div with ellipsis</div>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         
@@ -167,13 +167,13 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testEllipsisClassWithNestedElements() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder.activityPub
         let html = """
         <div class="ellipsis">
           <strong>Bold text</strong> with <em>italic</em>
         </div>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html, options: .activityPub)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         
@@ -183,12 +183,12 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testNonEllipsisClass() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <p class="normal-text">This text should not be truncated</p>
         <span class="some-class">Another normal text</span>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         
@@ -201,18 +201,18 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func decodeEscapedHTMLString() async throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<p>&gt;BT</p>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(String(attributedString.characters) == ">BT")
     }
     
     @Test
     func decodeMultipleParagraphs() async throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<p>line1</p><p>line2</p><p>line3</p>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         let expectedOutput = """
@@ -237,9 +237,9 @@ struct DocumentDecoderFoundationTests {
 
     @Test
     func decodeWhitespace() async throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<a>apple</a> <a>banana</a> <a>cherry</a>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         let expectedOutput = "apple banana cherry"
@@ -249,9 +249,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func decodeWullWidthWhitespace() async throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<a>apple</a>　<a>banana</a>　<a>cherry</a>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         let expectedOutput = "apple　banana　cherry"
@@ -261,11 +261,11 @@ struct DocumentDecoderFoundationTests {
 
     @Test
     func testLinkAttributePreservation() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <p>Visit <a href="https://example.com">Example</a> or <a href="mailto:test@example.com">send email</a></p>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         #expect(stringValue.contains("Visit Example or send email"))
@@ -291,11 +291,11 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testNestedLinkElements() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <a href="https://example.com"><strong>Bold Link</strong></a>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(String(attributedString.characters) == "Bold Link")
         
@@ -312,13 +312,13 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testMultipleLinksInSameElement() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <div>
         Check out <a href="https://site1.com">Site 1</a> and also <a href="https://site2.com">Site 2</a> for more info.
         </div>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         let stringValue = String(attributedString.characters)
         #expect(stringValue.contains("Check out Site 1 and also Site 2 for more info."))
@@ -338,13 +338,13 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testInvalidLinkURL() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <a href="invalid-url">Invalid Link</a>
         <a href="">Empty Link</a>
         <a>No Href Link</a>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(String(attributedString.characters).contains("Invalid LinkEmpty LinkNo Href Link"))
         
@@ -363,9 +363,9 @@ struct DocumentDecoderFoundationTests {
     
     @Test
     func testLinkColorAttribute() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = "<a href=\"https://example.com\">Colored Link</a>"
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
         
         #expect(String(attributedString.characters).contains("Colored Link"))
         
@@ -383,11 +383,11 @@ struct DocumentDecoderFoundationTests {
 
     @Test
     func testDeeplyNestedLinkAndEmphasisPreservation() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder()
         let html = """
         <a href="https://example.com"><strong><em>Bold Italic Link</em></strong></a>
         """
-        let attributedString: AttributedString = try decoder.decode(from: html)
+        let attributedString = try decoder.decode(from: html)
 
         #expect(String(attributedString.characters) == "Bold Italic Link")
         let range = attributedString.startIndex..<attributedString.endIndex

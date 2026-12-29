@@ -6,13 +6,90 @@ import UIKit
 import AppKit
 #endif
 
-extension DocumentDecoder {
-    public func decode(
-        from string: String,
-        options: AttributedStringDecodingOptions = .standard
-    ) throws(DocumentDecoderError) -> AttributedString {
-        let rootNode: HTMLNode = try decode(from: string)
-        var renderer = AttributedStringRenderer(options: options)
+public struct AttributedStringDecoder: Sendable {
+    public enum ElementDecodingAction: Sendable {
+        case render
+        case invisible
+        case omit
+        case replace(AttributedString)
+    }
+
+    public enum ElementDecodingStrategy: Sendable {
+        case standard
+        case activityPub
+        case custom(@Sendable (HTMLNode) -> ElementDecodingAction)
+
+        public func action(for node: HTMLNode) -> ElementDecodingAction {
+            switch self {
+            case .standard:
+                return .render
+            case .activityPub:
+                if node.hasClass(matching: { $0.lowercased() == "invisible" || $0.lowercased() == "reference-link-inline" }) ||
+                   (node.name?.lowercased() == "p" && node.hasClass(matching: { $0.lowercased() == "quote-inline" })) {
+                    return .invisible
+                }
+                return .render
+            case .custom(let handler):
+                return handler(node)
+            }
+        }
+    }
+
+    public enum EllipsisDecodingStrategy: Sendable {
+        case none
+        case activityPub
+        case custom(@Sendable (HTMLNode) -> Bool)
+
+        public func isEllipsis(_ node: HTMLNode) -> Bool {
+            switch self {
+            case .none:
+                return false
+            case .activityPub:
+                return node.hasClass(matching: { $0.lowercased().contains("ellipsis") })
+            case .custom(let handler):
+                return handler(node)
+            }
+        }
+    }
+
+    public enum AttributeDecodingStrategy: Sendable {
+        case standard
+        case custom(@Sendable (HTMLNode, inout AttributeContainer) -> Void)
+
+        public func decorate(_ node: HTMLNode, attributes: inout AttributeContainer) {
+            switch self {
+            case .standard:
+                break
+            case .custom(let handler):
+                handler(node, &attributes)
+            }
+        }
+    }
+
+    public var elementDecodingStrategy: ElementDecodingStrategy
+    public var ellipsisDecodingStrategy: EllipsisDecodingStrategy
+    public var attributeDecodingStrategy: AttributeDecodingStrategy
+
+    public init(
+        elementDecodingStrategy: ElementDecodingStrategy = .standard,
+        ellipsisDecodingStrategy: EllipsisDecodingStrategy = .none,
+        attributeDecodingStrategy: AttributeDecodingStrategy = .standard
+    ) {
+        self.elementDecodingStrategy = elementDecodingStrategy
+        self.ellipsisDecodingStrategy = ellipsisDecodingStrategy
+        self.attributeDecodingStrategy = attributeDecodingStrategy
+    }
+
+    public static var activityPub: Self {
+        Self(
+            elementDecodingStrategy: .activityPub,
+            ellipsisDecodingStrategy: .activityPub
+        )
+    }
+
+    public func decode(from string: String) throws(DocumentDecoderError) -> AttributedString {
+        let rootNode: HTMLNode = try DocumentDecoder().decode(from: string)
+        var renderer = AttributedStringRenderer(decoder: self)
         return renderer.render(rootNode)
     }
 }
@@ -25,11 +102,11 @@ private struct AttributedStringRenderer {
         "section", "article", "header", "footer", "nav", "aside"
     ]
 
-    let options: AttributedStringDecodingOptions
+    let decoder: AttributedStringDecoder
     private var result = AttributedString()
 
-    init(options: AttributedStringDecodingOptions) {
-        self.options = options
+    init(decoder: AttributedStringDecoder) {
+        self.decoder = decoder
     }
 
     mutating func render(_ rootNode: HTMLNode) -> AttributedString {
@@ -56,7 +133,7 @@ private struct AttributedStringRenderer {
             }
 
         case .element:
-            switch options.elementAction(node) {
+            switch decoder.elementDecodingStrategy.action(for: node) {
             case .omit:
                 return
             case .replace(let replacement):
@@ -83,14 +160,14 @@ private struct AttributedStringRenderer {
                 inherited: inheritedAttributes,
                 element: attributesForElement(node)
             )
-            options.decorate(node, &mergedAttributes)
+            decoder.attributeDecodingStrategy.decorate(node, attributes: &mergedAttributes)
 
             let contentStart = result.endIndex
             for child in node.children {
                 append(child, inheritedAttributes: mergedAttributes)
             }
 
-            if options.isEllipsis(node) && contentStart < result.endIndex {
+            if decoder.ellipsisDecodingStrategy.isEllipsis(node) && contentStart < result.endIndex {
                 trimTrailingWhitespace(from: contentStart)
                 let ellipsisText = String(result.characters[contentStart..<result.endIndex])
                 var container = mergedAttributes

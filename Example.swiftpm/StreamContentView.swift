@@ -1,5 +1,5 @@
 import SwiftUI
-import DocumentDecoder
+import DocumentDecoderFoundation
 
 struct StreamContentView: View {
     @State
@@ -37,7 +37,7 @@ struct StreamContentView: View {
                 let attributedText: AttributedString = try {
                     let message = try decoder.decode(Message.self, from: data)
                     let status = try decoder.decode(Status.self, from: Data(message.payload.utf8))
-                    let decoder = DocumentDecoder()
+                    let decoder = AttributedStringDecoder.activityPub
                     return try decoder.decode(from: status.content)
                 }()
                 posts.insert(Post(attributedText: attributedText), at: 0)

@@ -1,5 +1,5 @@
 import SwiftUI
-import DocumentDecoder
+import DocumentDecoderFoundation
 
 struct LocalContentView: View {
     @State
@@ -41,7 +41,7 @@ struct LocalContentView: View {
     
     private func loadAttributedString() {
         do {
-            let decoder = DocumentDecoder()
+            let decoder = AttributedStringDecoder.activityPub
             let decodedText: AttributedString = try decoder.decode(from: htmlExample)
             attributedText = decodedText
         } catch {

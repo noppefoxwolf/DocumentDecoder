@@ -20,8 +20,8 @@ struct EllipsisAttributeTests {
         let html = """
         <p class=\"ellipsis\">This text should be truncated</p>
         """
-        let decoder = DocumentDecoder()
-        let attributed: AttributedString = try decoder.decode(from: html, options: .activityPub)
+        let decoder = AttributedStringDecoder.activityPub
+        let attributed = try decoder.decode(from: html)
         let text = String(attributed.characters)
         #expect(text.contains("This text should be truncated…"))
         var found = false
@@ -37,8 +37,8 @@ struct EllipsisAttributeTests {
     @Test
     func preservesChildAttributesWhenTrimmingTrailingWhitespace() throws {
         let html = "<div class=\"ellipsis\"><a href=\"https://example.com\"><strong>Bold</strong></a>   </div>"
-        let decoder = DocumentDecoder()
-        let attributed: AttributedString = try decoder.decode(from: html, options: .activityPub)
+        let decoder = AttributedStringDecoder.activityPub
+        let attributed = try decoder.decode(from: html)
 
         #expect(String(attributed.characters) == "Bold…")
         let boldRun = attributed.runs.first { String(attributed[$0.range].characters) == "Bold" }
@@ -50,15 +50,15 @@ struct EllipsisAttributeTests {
 
     @Test
     func preservesNestedInlinePresentationIntentsAndTrimsWhitespaceOnly() throws {
-        let decoder = DocumentDecoder()
+        let decoder = AttributedStringDecoder.activityPub
         #if canImport(Darwin)
-        let nested: AttributedString = try decoder.decode(from: "<strong><em>Both</em></strong>")
+        let nested = try decoder.decode(from: "<strong><em>Both</em></strong>")
         let intent = nested.runs.first?.inlinePresentationIntent
         #expect(intent?.contains(.stronglyEmphasized) == true)
         #expect(intent?.contains(.emphasized) == true)
         #endif
 
-        let whitespaceOnly: AttributedString = try decoder.decode(from: "   \n  ")
+        let whitespaceOnly = try decoder.decode(from: "   \n  ")
         #expect(whitespaceOnly.characters.isEmpty)
     }
 }
